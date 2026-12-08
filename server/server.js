@@ -99,6 +99,9 @@ app.post("/api/tts", async (req, res) => {
   }
 });
 
+app.get("/healthz", (_req, res) => {
+  res.status(200).json({ ok: true });
+});
 // Auto-seed endpoint - GET /api/seed to trigger, or POST with custom videos
 app.get("/api/seed", async (req, res) => {
   try {
