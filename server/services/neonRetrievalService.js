@@ -1,5 +1,5 @@
 const { query } = require("../db/neonDb");
-const { buildSearchQuery, buildPhraseQueries } = require('./hindiSearchQuery');
+const { buildSearchQuery, buildBroadSearchQuery, buildPhraseQueries } = require('./hindiSearchQuery');
 
 function normalizeQueryText(text = "") {
   return text
@@ -53,7 +53,16 @@ async function searchNeonChunks(question, limit = 7) {
       ORDER BY c.phrase_matches DESC, c.rank DESC, c.video_id, c.chunk_index;
     `;
 
-    let res = await query(ftsSql, [searchQuery, limit, buildPhraseQueries(question)]);
+    const phraseQueries = buildPhraseQueries(question);
+    let res = await query(ftsSql, [searchQuery, limit, phraseQueries]);
+
+    // 1b. If strict AND query yields no hits, broaden to OR so multi-concept questions still match
+    if (!res.rows || res.rows.length === 0) {
+      const broadQuery = buildBroadSearchQuery(question);
+      if (broadQuery && broadQuery !== searchQuery) {
+        res = await query(ftsSql, [broadQuery, limit, phraseQueries]);
+      }
+    }
 
     // 2. Fallback to ILIKE if full-text search yields no hits
     if (!res.rows || res.rows.length === 0) {

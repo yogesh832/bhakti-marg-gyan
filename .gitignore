@@ -13,6 +13,7 @@ dist-ssr
 *.local
 server/seed-progress/
 server/.env
+server/.env.json
 server/temp/audio-*
 mobile/android/
 mobile/ios/

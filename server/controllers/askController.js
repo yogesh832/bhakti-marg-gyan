@@ -9,6 +9,10 @@ const {
 } = require("../services/retrievalService");
 const neonService = require("../services/neonRetrievalService");
 const { selectCitedSources } = require("../services/sourceAttribution");
+const {
+  classifyAndResolveFollowUp,
+  normalizePreviousSources,
+} = require("../services/chatFollowUp");
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
@@ -201,34 +205,43 @@ const callAIWithFallback = async (prompt) => {
 // The translated query is only used for searching — the AI still answers the
 // original question. Cached: identical questions skip the extra AI round-trip.
 const { createQueryTranslator } = require("../services/queryTranslation");
-const toHindiSearchQuery = createQueryTranslator(async (question, signal) => {
-  const prompt = "Translate this Hindi/Hinglish/English question to Hindi Devanagari. Preserve its meaning. Return ONLY the translated question:\n" + question;
+
+const runShortLLM = async (prompt, signal, maxTokens = 80) => {
   for (const provider of AI_PROVIDERS) {
-    if (signal.aborted) break;
+    if (signal?.aborted) break;
     if (isProviderDisabled(provider.name)) continue;
     try {
-      // Translation gets a small output budget and no hidden SDK retries.
       if (provider.name === "Groq") {
         for (const model of ["qwen/qwen3.8-27b", "openai/gpt-oss-120b"]) {
-          if (signal.aborted) break;
+          if (signal?.aborted) break;
           try {
             const result = await groq.chat.completions.create({
-              model, messages: [{ role: "user", content: prompt }],
-              temperature: 0.1, max_tokens: 80,
+              model,
+              messages: [{ role: "user", content: prompt }],
+              temperature: 0.1,
+              max_tokens: maxTokens,
             }, { signal });
             const text = result.choices[0]?.message?.content || "";
-            if (/[ऀ-ॿ]/.test(text)) return text;
+            if (text.trim()) return text;
           } catch (error) {
-            if (signal.aborted || error.status === 401 || error.status === 403) throw error;
+            if (signal?.aborted || error.status === 401 || error.status === 403) throw error;
           }
         }
       } else {
         const text = await provider.handler(prompt, signal);
-        if (/[ऀ-ॿ]/.test(text)) return text;
+        if (text && text.trim()) return text;
       }
-    } catch { if (signal.aborted) break; }
+    } catch {
+      if (signal?.aborted) break;
+    }
   }
-  return question;
+  return "";
+};
+
+const toHindiSearchQuery = createQueryTranslator(async (question, signal) => {
+  const prompt = "Translate this Hindi/Hinglish/English question to Hindi Devanagari. Preserve its meaning. Return ONLY the translated question:\n" + question;
+  const text = await runShortLLM(prompt, signal, 80);
+  return /[ऀ-ॿ]/.test(text) ? text : question;
 });
 
 const getLanguageInstruction = (language) => {  const instructions = {
@@ -372,14 +385,40 @@ const loadCandidateVideos = async (question) => {
 const askFromIndexedTranscripts = async (req, res) => {
   const requestStart = Date.now();
   try {
-    const { question, language = "auto", tone = "premand" } = req.body;
+    const {
+      question,
+      language = "auto",
+      tone = "premand",
+      history = [],
+      previousSources = [],
+    } = req.body;
 
     if (typeof question !== "string" || !question.trim()) {
       return res.status(400).json({ error: "Question is required" });
     }
 
+    // Chat-aware routing when conversation history is provided
+    const followUp =
+      Array.isArray(history) && history.length > 0
+        ? await classifyAndResolveFollowUp({
+            question,
+            history,
+            previousSources,
+            callClassifier: (prompt, signal) => runShortLLM(prompt, signal, 160),
+          })
+        : { intent: "NEW_TOPIC", standaloneHindiQuery: "" };
+
+    const reuseContext =
+      followUp.intent === "SAME_CONTEXT" &&
+      Array.isArray(previousSources) &&
+      previousSources.length > 0;
+
     // Translate romanized/English questions to Devanagari for retrieval
-    const searchQuery = await toHindiSearchQuery(question);
+    const searchQuery = reuseContext
+      ? question
+      : /[ऀ-ॿ]/.test(followUp.standaloneHindiQuery)
+        ? followUp.standaloneHindiQuery
+        : await toHindiSearchQuery(question);
     const translationMs = Date.now() - requestStart;
 
     // Search provider control — defaults to "mongodb" unless explicitly set to "neon" or "hybrid"
@@ -389,7 +428,11 @@ const askFromIndexedTranscripts = async (req, res) => {
     let activeRetrievalMode = searchProvider === "neon" ? "neon" : "mongodb";
     let candidateCount = 0;
 
-    if (searchProvider === "neon" || searchProvider === "hybrid") {
+    if (reuseContext) {
+      matches = normalizePreviousSources(previousSources);
+      activeRetrievalMode = "context";
+      candidateCount = matches.length;
+    } else if (searchProvider === "neon" || searchProvider === "hybrid") {
       try {
         matches = await neonService.searchNeonChunks(searchQuery, 5);
         if (matches && matches.length > 0) {
@@ -409,7 +452,7 @@ const askFromIndexedTranscripts = async (req, res) => {
     }
 
     // Mongo is an explicit legacy/hybrid option. Neon-only misses stay fast.
-    if (searchProvider !== "neon" && (!matches || matches.length === 0)) {
+    if (!reuseContext && searchProvider !== "neon" && (!matches || matches.length === 0)) {
       const videos = await loadCandidateVideos(searchQuery);
       candidateCount = videos ? videos.length : 0;
       if (videos && videos.length > 0) {
@@ -484,7 +527,13 @@ If the sources are completely unrelated, SKIP the format and just say so honestl
 ${getLanguageInstruction(language)}
 ${getToneInstruction(tone)}
 
-USER QUESTION: ${question}
+USER QUESTION: ${question}${
+      reuseContext
+        ? `\n\nPREVIOUS ASSISTANT ANSWER (the user is asking to clarify/simplify/elaborate on this using the same sources below):\n${
+            [...history].reverse().find((m) => m?.role === "assistant" && m?.content)?.content?.slice(0, 1500) || ""
+          }`
+        : ""
+    }
 
 RETRIEVED SOURCES:
 ${formatSources(matches)}

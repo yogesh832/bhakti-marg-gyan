@@ -617,12 +617,31 @@ const ChatBox = () => {
   }, [messages]);
 
   // Fetch from backend
-  const askFromTranscript = async (question, languageOverride) => {
+  const askFromTranscript = async (question, languageOverride, conversationHistory = []) => {
     try {
+      const recentHistory = Array.isArray(conversationHistory)
+        ? conversationHistory
+            .filter((m) => m && (m.role === "user" || m.role === "assistant") && m.content)
+            .slice(-4)
+            .map((m) => ({
+              role: m.role,
+              content: String(m.content).slice(0, 1500),
+            }))
+        : [];
+      const lastCitedAssistant = Array.isArray(conversationHistory)
+        ? [...conversationHistory].reverse().find((m) => m?.role === "assistant" && Array.isArray(m.sources) && m.sources.length > 0)
+        : null;
+
       const response = await fetch(`${API_BASE_URL}/api/ask`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question, language: languageOverride || language, tone }),
+        body: JSON.stringify({
+          question,
+          language: languageOverride || language,
+          tone,
+          history: recentHistory,
+          previousSources: lastCitedAssistant ? lastCitedAssistant.sources : [],
+        }),
       });
 
       const data = await response.json();
@@ -1098,7 +1117,11 @@ const ChatBox = () => {
     setIsLoading(true);
 
     try {
-      const result = await askFromTranscript(cleanQuestion, fromLiveConversation ? "auto" : undefined);
+      const result = await askFromTranscript(
+        cleanQuestion,
+        fromLiveConversation ? "auto" : undefined,
+        messages
+      );
       const assistantMsg = {
         role: "assistant",
         content: result?.answer || "🙏 I couldn't find an answer in the transcript. Please ask another question.",

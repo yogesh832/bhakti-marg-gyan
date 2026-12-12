@@ -22,3 +22,6 @@ test('anger question does not require incidental grammatical forms from source',
   assert.ok(!phrases.includes('मैं:* <-> क्या:* <-> करूं:*'));
   assert.equal(new Set(phrases).size, phrases.length);
 });
+test('conversational filler like सब, इन्हें, समझें is excluded from mandatory AND terms', () => {
+  assert.equal(buildSearchQuery('मन, बुद्धि, ये सब क्या हैं? इन्हें कैसे समझें?'), 'मन:* & बुद्धि:*');
+});
