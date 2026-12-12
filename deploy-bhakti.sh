@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [[ $# -ne 5 ]]; then
+  echo "Usage: $0 <archive.tar.gz> <release> <managed-identity-client-id> <key-vault-name> <frontend-host-or->" >&2
+  exit 1
+fi
+
 archive="$(realpath "$1")"
 release="$2"
 client_id="$3"
@@ -11,7 +16,7 @@ node_version="v22.24.0"
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get -o DPkg::Lock::Timeout=120 update
-apt-get -o DPkg::Lock::Timeout=120 install -y nginx ca-certificates curl xz-utils
+apt-get -o DPkg::Lock::Timeout=120 install -y nginx ca-certificates curl xz-utils ffmpeg
 
 case "$(dpkg --print-architecture)" in
   amd64) node_arch=x64 ;;
@@ -38,6 +43,15 @@ mkdir -p /opt/bhakti/releases
 if [[ ! -d "$app_dir" ]]; then
   staging="$(mktemp -d /opt/bhakti/releases/.deploy.XXXXXX)"
   tar -xzf "$archive" -C "$staging"
+  if [[ ! -f "$staging/package.json" && -f "$staging/server/package.json" ]]; then
+    find "$staging/server" -mindepth 1 -maxdepth 1 -exec mv -t "$staging" -- {} +
+    rmdir "$staging/server"
+  fi
+  if [[ ! -f "$staging/package-lock.json" || ! -f "$staging/start-azure.js" ]]; then
+    echo "Archive must contain the backend files at its root or in a server/ directory" >&2
+    rm -rf "$staging"
+    exit 1
+  fi
   chown -R bhakti:bhakti "$staging"
   (
     cd "$staging"
