@@ -60,7 +60,7 @@ interface SeedStatus {
 const API_BASE = (import.meta.env.VITE_API_BASE_URL ||
   (import.meta.env.DEV
     ? "http://localhost:5001"
-    : "http://bhakti-public-alb-1037021961.us-east-1.elb.amazonaws.com")).replace(/\/$/, "");
+    : "http://bhakti-public-alb-1037021961.us-east-1.elb.amazonaws.com")).replace(/\/+$/, "");
 
 const Dashboard = () => {
   const [videos, setVideos] = useState<Video[]>([]);
