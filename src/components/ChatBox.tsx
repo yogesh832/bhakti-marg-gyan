@@ -203,10 +203,29 @@ const topics = [
 ];
 
 function SourceCard({ source, play }) {
+  const youtubeVideoId =
+    source.sourceType === "upload" || source.mediaUrl ? null : source.videoId;
+
   return (
     <section className="source">
       <div className="clip">
         <button className="cover" aria-label={"Play " + shortTitle(source)} onClick={() => play(source)}>
+          {youtubeVideoId && (
+            <img
+              className="cover-thumbnail"
+              src={`https://img.youtube.com/vi/${youtubeVideoId}/maxresdefault.jpg`}
+              alt=""
+              onError={(event) => {
+                const image = event.currentTarget;
+                if (!image.dataset.fallback) {
+                  image.dataset.fallback = "true";
+                  image.src = `https://img.youtube.com/vi/${youtubeVideoId}/hqdefault.jpg`;
+                } else {
+                  image.style.display = "none";
+                }
+              }}
+            />
+          )}
           <Play fill="currentColor" />
         </button>
         <div>
