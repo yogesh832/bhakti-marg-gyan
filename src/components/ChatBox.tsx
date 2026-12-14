@@ -4,12 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Send, Loader2, Settings2, Trash2, Volume2, VolumeX, Mic, StopCircle, PlayCircle, X, Radio, ChevronDown, ChevronUp } from "lucide-react";
 
-const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL ||
-  (import.meta.env.DEV
-    ? "http://localhost:5001"
-    : "http://bhakti-public-alb-1037021961.us-east-1.elb.amazonaws.com")
-).replace(/\/+$/, "");
+import { API_BASE_URL } from "@/lib/api";
 
 // MessageBubble Component
 const formatTime = (seconds = 0) => {

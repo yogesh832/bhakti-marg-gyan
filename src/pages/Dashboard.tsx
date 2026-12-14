@@ -56,11 +56,7 @@ interface SeedStatus {
   progress?: number;
 }
 
-// Use a configurable API URL, with localhost only for local development.
-const API_BASE = (import.meta.env.VITE_API_BASE_URL ||
-  (import.meta.env.DEV
-    ? "http://localhost:5001"
-    : "http://bhakti-public-alb-1037021961.us-east-1.elb.amazonaws.com")).replace(/\/+$/, "");
+import { API_BASE_URL as API_BASE } from "@/lib/api";
 
 const Dashboard = () => {
   const [videos, setVideos] = useState<Video[]>([]);

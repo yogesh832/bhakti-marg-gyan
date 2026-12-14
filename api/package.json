@@ -1,0 +1,9 @@
+{
+  "name": "bhakti-swa-api-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.js",
+  "engines": { "node": "22.x" },
+  "scripts": { "test": "node --test test/*.test.cjs" },
+  "dependencies": { "@azure/functions": "^4.17.1" }
+}
