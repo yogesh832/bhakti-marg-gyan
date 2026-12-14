@@ -143,6 +143,7 @@ const Dashboard = () => {
       setFullTranscript("Failed to load transcript");
     }
   };
+  // Ingest video function
 
   const ingestVideo = async (url: string, title: string) => {
     try {
