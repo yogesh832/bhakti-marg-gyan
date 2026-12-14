@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/api/healthz", "destination": "https://bhakti-marg-gyan-api.vercel.app/healthz" },
+    { "source": "/api/:path*", "destination": "https://bhakti-marg-gyan-api.vercel.app/api/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

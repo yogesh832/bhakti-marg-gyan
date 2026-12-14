@@ -3,12 +3,12 @@ const fs = require("fs");
 const path = require("path");
 const multer = require("multer");
 const { query } = require("../db/neonDb");
-const { processVideo, getYouTubeId, transcribeAudioFile } = require("../services/autoSeeder");
+const onVercel = process.env.VERCEL === "1";
+const { processVideo, getYouTubeId, transcribeAudioFile } = onVercel ? {} : require("../services/autoSeeder");
 const { saveVideoRecord } = require("../services/videoIngestion");
 const router = express.Router();
 const uploadsDir = path.resolve(__dirname, "../uploads");
-fs.mkdirSync(uploadsDir, { recursive: true });
-const upload = multer({ dest: uploadsDir, limits: { fileSize: 500 * 1024 * 1024 } });
+const upload = multer(onVercel ? {} : { dest: uploadsDir, limits: { fileSize: 500 * 1024 * 1024 } });
 const errorResponse = (res, error) => res.status(error.code === "TRANSCRIPT_QUALITY" ? 422 : 500).json({ success: false, error: error.message, quality: error.report || null });
 const formatVideo = v => ({
   _id: v.video_id, videoId: v.video_id, title: v.title, url: v.url,

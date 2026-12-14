@@ -1,4 +1,4 @@
-// Production uses the Azure Static Web App's same-origin /api gateway.
+// Production routes /api through the same origin on either hosting platform.
 // Local development still talks directly to the local Express server.
 export const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL?.trim() ||

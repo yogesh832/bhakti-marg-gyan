@@ -9,20 +9,30 @@ const axios = require("axios");
 
 const ingestRouter = require("./controllers/ingestController");
 const askRouter = require("./controllers/askController");
-const { autoSeed } = require("./services/autoSeeder");
+const onVercel = process.env.VERCEL === "1";
+const autoSeed = (...args) => require("./services/autoSeeder").autoSeed(...args);
 
 const app = express();
+if (onVercel) {
+  app.use((req, res, next) => {
+    const read = req.method === "GET" || req.method === "HEAD";
+    const publicRead = req.path === "/healthz" || /^\/api\/ingest\/videos(?:\/[\w-]+)?$/.test(req.path);
+    const publicWrite = req.method === "POST" && (req.path === "/api/ask" || req.path === "/api/tts");
+    if ((read && publicRead) || publicWrite) return next();
+    res.status(404).json({ error: "Not found" });
+  });
+}
 app.use(express.json());
 app.use(cors());
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // ✅ Catch ALL unhandled errors
-process.on("unhandledRejection", (err) => {
+if (!onVercel) process.on("unhandledRejection", (err) => {
   console.error("❌ Unhandled Promise Rejection:", err);
   process.exit(1);
 });
 
-process.on("uncaughtException", (err) => {
+if (!onVercel) process.on("uncaughtException", (err) => {
   console.error("❌ Uncaught Exception:", err);
   process.exit(1);
 });
@@ -200,7 +210,6 @@ async function start() {
     checkFFmpeg();
 
     console.log("🔌 Connecting to MongoDB...");
-    console.log(`MongoDB URI: ${process.env.MONGO_URI.substring(0, 20)}...`);
 
     await mongoose.connect(process.env.MONGO_URI, {
       useNewUrlParser: true,
@@ -233,8 +242,8 @@ async function start() {
 }
 
 // 🔧 Run startup
-console.log("🚀 Calling start function...");
-start();
+if (!onVercel) start();
+module.exports = app;
 
 // Server startup ingestion is opt-in; the resumable worker owns routine batches.
 mongoose.connection.once("open", async () => {

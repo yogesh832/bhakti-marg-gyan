@@ -1,9 +1,25 @@
-"use client";
 import { useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { Send, Loader2, Settings2, Trash2, PlayCircle, X, ChevronDown, ChevronUp } from "lucide-react";
-
+import { Link } from "react-router-dom";
+import {
+  Bookmark,
+  BookOpen,
+  CalendarDays,
+  ChevronRight,
+  Circle,
+  ExternalLink,
+  Landmark,
+  Leaf,
+  Loader2,
+  MessageSquare,
+  Play,
+  Plus,
+  Scale,
+  Send,
+  Settings2,
+  Trash2,
+  User,
+} from "lucide-react";
+import { Brand, Header, Lotus, Modal, PageLinks, useNight } from "./Navbar";
 import { API_BASE_URL } from "@/lib/api";
 
 // MessageBubble Component
@@ -20,7 +36,7 @@ const getYouTubeEmbedUrl = (source) => {
   return `https://www.youtube.com/embed/${source.videoId}?start=${start}&end=${end}&autoplay=1&rel=0&modestbranding=1`;
 };
 
-const VideoSectionPlayer = ({ source, onClose }) => {
+const VideoSectionPlayer = ({ source }) => {
   if (!source) return null;
 
   const isUpload = source.sourceType === "upload" || source.mediaUrl;
@@ -28,26 +44,7 @@ const VideoSectionPlayer = ({ source, onClose }) => {
   const end = Math.max(start + 1, Math.floor(source.endTime || start + 60));
 
   return (
-    <div className="mb-6 rounded-xl border border-yellow-400/40 bg-black/70 overflow-hidden shadow-[0_0_24px_rgba(255,215,0,0.22)] relative z-10">
-      <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-yellow-400/20">
-        <div className="min-w-0">
-          <p className="text-sm font-semibold text-yellow-200 truncate">
-            {source.title || "Pravachan section"}
-          </p>
-          <p className="text-xs text-yellow-400/70">
-            {formatTime(start)} - {formatTime(end)}
-          </p>
-        </div>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={onClose}
-          className="border-yellow-400/60 text-yellow-200 hover:bg-yellow-800/20 bg-yellow-400/10"
-        >
-          <X className="w-4 h-4" />
-        </Button>
-      </div>
+    <div>
       <div className="aspect-video bg-black">
         {isUpload ? (
           <video
@@ -108,9 +105,9 @@ const renderContentWithLinks = (content, sources = []) => {
         target="_blank"
         rel="noopener noreferrer"
         title={source.title}
-        className="text-yellow-300 hover:text-yellow-100 underline decoration-yellow-400/50 underline-offset-2"
+        className="read"
       >
-        🎥 {shortTitle(source)}
+        {shortTitle(source)}
       </a>
     );
   });
@@ -129,7 +126,10 @@ const READ_MORE_LABELS = {
 
 const stripAnswerLabel = (text = "") =>
   text
-    .replace(/^\s*(SHORT ANSWER|DETAILED ANSWER|NORMAL ANSWER|संक्षिप्त उत्तर|विस्तृत उत्तर)\s*[:\-–—]?\s*/i, "")
+    .replace(
+      /^\s*(SHORT ANSWER|DETAILED ANSWER|NORMAL ANSWER|संक्षिप्त उत्तर|विस्तृत उत्तर)\s*[:\-–—]?\s*/i,
+      "",
+    )
     .trim();
 
 const splitAssistantAnswer = (content = "") => {
@@ -159,184 +159,174 @@ const splitAssistantAnswer = (content = "") => {
   return { shortAnswer: stripAnswerLabel(normalized), detailedAnswer: "" };
 };
 
-const MessageBubble = ({ message, onPlaySource, language = "hindi" }) => {
-  const [showSources, setShowSources] = useState(false);
-  const [showMore, setShowMore] = useState(false);
-  const isUser = message.role === "user";
-
-  const { shortAnswer, detailedAnswer } = isUser
-    ? { shortAnswer: message.content, detailedAnswer: "" }
-    : splitAssistantAnswer(message.content);
-
-  return (
-    <div className={`flex ${isUser ? "justify-end" : "justify-start"} mb-4`}>
-      <div
-        className={`
-          w-fit max-w-[92%] sm:max-w-[82%] p-4 rounded-2xl
-          ${
-            isUser
-              ? "bg-gradient-to-br from-yellow-500/30 to-amber-500/20 border border-yellow-400/40 text-yellow-100"
-              : "bg-gradient-to-br from-yellow-900/40 to-yellow-800/30 border border-yellow-400/30 text-yellow-50"
-          }
-          shadow-lg backdrop-blur-sm
-        `}
-      >
-        <div className="whitespace-pre-wrap break-words leading-relaxed">
-          {renderContentWithLinks(shortAnswer, message.sources)}
-        </div>
-
-        {detailedAnswer && (
-          <div className="mt-2">
-            <button
-              type="button"
-              onClick={() => setShowMore(!showMore)}
-              className="inline-flex items-center gap-1 rounded-full border border-yellow-400/30 bg-yellow-400/10 px-3 py-1.5 text-xs text-yellow-200 hover:bg-yellow-400/20 hover:text-yellow-50 font-semibold transition-colors"
-            >
-              {(() => {
-                const labels = READ_MORE_LABELS[language] || READ_MORE_LABELS.hindi;
-                return (
-                  <>
-                    {showMore ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
-                    {showMore ? labels.less : labels.more}
-                  </>
-                );
-              })()}
-            </button>
-            {showMore && (
-              <div className="mt-2 pt-2 border-t border-yellow-400/20 whitespace-pre-wrap break-words leading-relaxed text-yellow-50/90">
-                {renderContentWithLinks(detailedAnswer, message.sources)}
-              </div>
-            )}
-          </div>
-        )}
-        
-        {/* Source Attribution - Dropdown */}
-        {message.sources && message.sources.length > 0 && (
-          <div className="mt-3 pt-3 border-t border-yellow-400/20">
-            <button
-              onClick={() => setShowSources(!showSources)}
-              className="flex items-center justify-between w-full text-xs text-yellow-400/90 font-semibold hover:text-yellow-300 transition-colors"
-            >
-              <span>प्रवचन स्रोत ({message.sources.length})</span>
-              <span className="text-yellow-400/60">
-                {showSources ? '▲' : '▼'}
-              </span>
-            </button>
-            
-            {showSources && (
-              <div className="mt-2 space-y-2 animate-in slide-in-from-top duration-200">
-                {message.sources.map((source, idx) => (
-                  <div key={idx} className="mb-2 last:mb-0 pl-2 border-l-2 border-yellow-400/30">
-                    <button
-                      type="button"
-                      onClick={() => onPlaySource?.(source)}
-                      className="inline-flex items-center gap-1 text-xs text-yellow-200 hover:text-yellow-100 underline"
-                    >
-                      <PlayCircle className="w-3 h-3" />
-                      Play {formatTime(source.startTime)} - {formatTime(source.endTime)}
-                    </button>
-                    <a
-                      href={source.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={source.title}
-                      className="text-xs text-yellow-300 hover:text-yellow-100 underline inline-block mt-1"
-                    >
-                      🎥 {shortTitle(source)}
-                    </a>
-                    {source.quote && (
-                      <details className="mt-2 text-xs text-yellow-100/75">
-                        <summary className="cursor-pointer text-yellow-200 hover:text-yellow-50">
-                          Transcript passage
-                        </summary>
-                        <p className="mt-2 whitespace-pre-wrap leading-relaxed">{source.quote}</p>
-                        {source.continuation && (
-                          <p className="mt-2 whitespace-pre-wrap border-t border-yellow-400/20 pt-2 leading-relaxed">
-                            {source.continuation}
-                          </p>
-                        )}
-                      </details>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-      </div>
-    </div>
-  );
+const example = {
+  question: "Man ko shant kaise karein?",
+  source: {
+    videoId: "aOQlZq1KiRg",
+    title: "#1450 Ekantik Vartalaap",
+    startTime: 12.24,
+    endTime: 203.76,
+    url: "https://www.youtube.com/watch?v=aOQlZq1KiRg&t=12s",
+  },
 };
 
+const topics = [
+  {
+    name: "Calm the mind",
+    group: "Mind & emotions",
+    icon: Lotus,
+    groupIcon: Leaf,
+    question: example.question,
+  },
+  {
+    name: "Naam jap",
+    group: "Naam jap & bhakti",
+    icon: Circle,
+    groupIcon: Circle,
+    question: "Naam jap kaise shuru karein?",
+  },
+  {
+    name: "Anger & patience",
+    group: "Satsang & vachans",
+    icon: Scale,
+    groupIcon: BookOpen,
+    question: "Bahut krodh aata hai, kya karun?",
+    groupQuestion: "Satsang ka kya mahatva hai?",
+  },
+  {
+    name: "Daily practice",
+    group: "Daily spiritual practice",
+    icon: CalendarDays,
+    groupIcon: Landmark,
+    question: "Roz bhajan kaise karein?",
+  },
+];
+
+function SourceCard({ source, play }) {
+  return (
+    <section className="source">
+      <div className="clip">
+        <button className="cover" aria-label={"Play " + shortTitle(source)} onClick={() => play(source)}>
+          <Play fill="currentColor" />
+        </button>
+        <div>
+          <h3 title={source.title}>
+            {/^#/.test(shortTitle(source)) ? "Ekantik Vartalaap" : shortTitle(source)}
+          </h3>
+          <small>
+            {shortTitle(source).startsWith("#") && shortTitle(source) + " · "}
+            {formatTime(source.startTime)} – {formatTime(source.endTime)}
+          </small>
+          <div className="clip-actions">
+            <button className="solid" onClick={() => play(source)}>
+              <Play size={15} fill="currentColor" />
+              Play
+            </button>
+            {source.url && (
+              <a href={source.url} target="_blank" rel="noopener noreferrer">
+                View source <ExternalLink size={15} />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+      {source.quote && (
+        <details>
+          <summary>Transcript passage</summary>
+          <p>{source.quote}</p>
+          <p>{source.continuation}</p>
+        </details>
+      )}
+    </section>
+  );
+}
+
+function Answer({ message, language, play, askExample }) {
+  const [more, setMore] = useState(false);
+  const { shortAnswer, detailedAnswer } = splitAssistantAnswer(message.content);
+  const labels = READ_MORE_LABELS[language] || READ_MORE_LABELS.english;
+  const sources = message.sources || [];
+  return (
+    <div className="answer">
+      <Lotus />
+      <div className="answer-copy">
+        <strong>
+          {message.preview ? "Preview answer" : sources.length ? "From the teachings" : "Bhakti Marg AI"}
+        </strong>
+        <p>{renderContentWithLinks(shortAnswer, sources)}</p>
+        {message.preview && (
+          <button className="read" onClick={askExample}>
+            Ask this question
+          </button>
+        )}
+        {detailedAnswer && (
+          <>
+            {more && <p>{renderContentWithLinks(detailedAnswer, sources)}</p>}
+            <button className="read" aria-expanded={more} onClick={() => setMore(!more)}>
+              {more ? labels.less : labels.more}
+            </button>
+          </>
+        )}
+      </div>
+      {sources.length > 0 && (
+        <div className="sources">
+          <SourceCard source={sources[0]} play={play} />
+          {sources.length > 1 && (
+            <details>
+              <summary>More sources ({sources.length - 1})</summary>
+              {sources.slice(1).map((s, i) => (
+                <SourceCard key={i} source={s} play={play} />
+              ))}
+            </details>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function readLocal(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 const ChatBox = () => {
-  const [messages, setMessages] = useState([]);
+  const theme = useNight();
+  const { night } = theme;
+  const [messages, setMessages] = useState(() => readLocal("chat_history", []));
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [showSettings, setShowSettings] = useState(false);
-  const [showToast, setShowToast] = useState(null);
+  const [panel, setPanel] = useState("");
   const [activeSource, setActiveSource] = useState(null);
-
-  // Preferences
-  const [language, setLanguage] = useState("hindi");
-  const [tone, setTone] = useState("premand");
-  
-  const chatEndRef = useRef(null);
-  // Toast notification helper
-  const toast = {
-    success: (msg) => setShowToast({ type: 'success', message: msg }),
-    error: (msg) => setShowToast({ type: 'error', message: msg }),
-    info: (msg) => setShowToast({ type: 'info', message: msg }),
-    warning: (msg) => setShowToast({ type: 'warning', message: msg })
-  };
-
-  // Auto-hide toast
+  const [language, setLanguage] = useState(() => {
+    const saved = readLocal("chat_prefs", {}).language;
+    return ["hindi", "hinglish", "english"].includes(saved) ? saved : "hindi";
+  });
+  const [tone, setTone] = useState(() => readLocal("chat_prefs", {}).tone || "premand");
+  const [saved, setSaved] = useState<string[]>(() => readLocal("bhakti-saved", []));
+  const [first, setFirst] = useState(() => {
+    const start = readLocal("bhakti-chat-start", 0);
+    return Number.isInteger(start) && start >= 0 && start <= messages.length ? start : 0;
+  });
   useEffect(() => {
-    if (showToast) {
-      const timer = setTimeout(() => setShowToast(null), 3000);
-      return () => clearTimeout(timer);
-    }
-  }, [showToast]);
-
-  // Load preferences + chat history
-  useEffect(() => {
-    const saved = localStorage.getItem("chat_history");
-    const savedPrefs = localStorage.getItem("chat_prefs");
-    
-    if (saved) {
-      try {
-        setMessages(JSON.parse(saved));
-      } catch (e) {
-        console.error("Failed to load chat history", e);
-      }
-    }
-    
-    if (savedPrefs) {
-      try {
-        const prefs = JSON.parse(savedPrefs);
-        setLanguage(["hindi", "hinglish", "english"].includes(prefs.language) ? prefs.language : "hindi");
-        setTone(prefs.tone || "premand");
-      } catch (e) {
-        console.error("Failed to load preferences", e);
-      }
-    }
-
-  }, []);
-
-  // Save chat history
-  useEffect(() => {
-    if (messages.length > 0) {
-      localStorage.setItem("chat_history", JSON.stringify(messages));
-    }
-  }, [messages]);
-
-  // Store text-chat preferences only; legacy voice preferences are ignored.
+    localStorage.setItem("bhakti-chat-start", JSON.stringify(first));
+  }, [first]);
+  const editor = useRef<HTMLTextAreaElement>(null);
+  const close = () => setPanel("");
   useEffect(() => {
     localStorage.setItem("chat_prefs", JSON.stringify({ language, tone }));
   }, [language, tone]);
-
-  // Scroll to bottom
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    localStorage.setItem("bhakti-saved", JSON.stringify(saved));
+  }, [saved]);
+  useEffect(() => {
+    localStorage.setItem("chat_history", JSON.stringify(messages));
+    if (messages.length) {
+      document.getElementById("turn-" + (messages.length - 1))?.scrollIntoView({ block: "nearest" });
+    }
   }, [messages]);
 
   // Fetch from backend
@@ -352,7 +342,9 @@ const ChatBox = () => {
             }))
         : [];
       const lastCitedAssistant = Array.isArray(conversationHistory)
-        ? [...conversationHistory].reverse().find((m) => m?.role === "assistant")
+        ? [...conversationHistory]
+            .reverse()
+            .find((m) => m?.role === "assistant")
         : null;
 
       const response = await fetch(`${API_BASE_URL}/api/ask`, {
@@ -370,7 +362,9 @@ const ChatBox = () => {
       const data = await response.json();
       if (["hindi", "hinglish", "english"].includes(data?.language)) setLanguage(data.language);
       if (!response.ok || data?.success === false || data?.error) {
-        throw new Error(data?.error || data?.message || "Server se response nahi aa raha. Dobara try karein.");
+        throw new Error(
+          data?.error || data?.message || "Server se response nahi aa raha. Dobara try karein.",
+        );
       }
       if (data?.answer) {
         data.answer = data.answer
@@ -388,202 +382,322 @@ const ChatBox = () => {
   const submitQuestion = async (questionText) => {
     const cleanQuestion = questionText.trim();
     if (isLoading || !cleanQuestion) {
-      toast.error("Please enter a question");
       return;
     }
     setMessages((prev) => [...prev, { role: "user", content: cleanQuestion }]);
     setInput("");
     setIsLoading(true);
     try {
-      const result = await askFromTranscript(cleanQuestion, undefined, messages);
-      setMessages((prev) => [...prev, {
-        role: "assistant",
-        content: result?.answer || "I couldn't find a supported answer yet. Could you tell me a little more?",
-        sources: result?.sources || [],
-        providers: result?.providers ? result.providers.join(', ') : "AI",
-        sourceCount: result?.sourceCount || 0,
-      }]);
-      toast.success(result?.sourceCount > 0 ? `✓ Answer from ${result.sourceCount} pravachan(s)!` : "✓ Answer received!");
+      const result = await askFromTranscript(cleanQuestion, undefined, messages.slice(first));
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content:
+            result?.answer || "I couldn't find a supported answer yet. Could you tell me a little more?",
+          sources: result?.sources || [],
+          providers: result?.providers ? result.providers.join(", ") : "AI",
+          sourceCount: result?.sourceCount || 0,
+        },
+      ]);
     } catch (error) {
       console.error("Submission error:", error);
-      setMessages((prev) => [...prev, { role: "assistant",
-        content: `⚠️ ${error instanceof Error ? error.message : "Server se connection nahi ho paaya. Dobara try karein."}`,
-      }]);
-      toast.error("Failed to get response");
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content: `⚠️ ${error instanceof Error ? error.message : "Server se connection nahi ho paaya. Dobara try karein."}`,
+        },
+      ]);
     } finally {
       setIsLoading(false);
     }
   };
 
-  // Handle question submission
-  const handleSubmit = async () => {
-    submitQuestion(input);
+  const fill = (value: string) => {
+    close();
+    setInput(value);
+    requestAnimationFrame(() => editor.current?.focus());
   };
-
-  // Clear chat
-  const clearChat = () => {
-    localStorage.removeItem("chat_history");
-    setMessages([]);
-    toast.success("Chat history cleared!");
+  const startNew = () => {
+    setFirst(messages.length);
+    fill("");
+    window.scrollTo(0, 0);
   };
-
+  const recent = messages
+    .map((m, i) => ({ ...m, i }))
+    .filter((m) => m.role === "user")
+    .reverse();
+  const restore = (i: number) => {
+    close();
+    setFirst(0);
+    requestAnimationFrame(() => document.getElementById("turn-" + i)?.scrollIntoView({ block: "start" }));
+  };
+  const toggleSave = (question: string) =>
+    setSaved((prev) => (prev.includes(question) ? prev.filter((q) => q !== question) : [question, ...prev]));
+  const bookmarks = saved.map((q) => (
+    <div className="saved-item" key={q}>
+      <button title="Remove bookmark" onClick={() => toggleSave(q)}>
+        <Bookmark fill="currentColor" />
+      </button>
+      <button onClick={() => fill(q)}>
+        {q}
+        <ChevronRight />
+      </button>
+    </div>
+  ));
+  const history = recent.map((m) => (
+    <button key={m.i} onClick={() => restore(m.i)} title={m.content}>
+      <MessageSquare />
+      <span>{m.content}</span>
+    </button>
+  ));
+  const newQuestion = (
+    <button className="solid new" disabled={isLoading} onClick={startNew}>
+      <Plus />
+      New question
+    </button>
+  );
+  const categories = topics.map((t) => (
+    <button key={t.group} onClick={() => fill(t.groupQuestion || t.question)}>
+      <t.groupIcon />
+      {t.group}
+      <ChevronRight />
+    </button>
+  ));
+  const empty = first === messages.length;
+  const visible = empty
+    ? [
+        { role: "user", content: example.question },
+        {
+          role: "assistant",
+          preview: true,
+          content: "An answer from the teachings appears here, with references you can explore.",
+          sources: [example.source],
+        },
+      ]
+    : messages.slice(first);
   return (
-    <div className="w-full max-w-4xl mx-auto p-4 sm:p-6 rounded-2xl border border-yellow-400/40 shadow-[0_0_40px_rgba(255,215,0,0.25)] bg-gradient-to-br from-yellow-200/10 via-yellow-100/5 to-transparent backdrop-blur-2xl text-yellow-100 relative overflow-hidden transition-all duration-300">
-      
-      {/* Toast Notification */}
-      {showToast && (
-        <div className={`fixed top-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-sm z-50 p-4 rounded-lg shadow-lg backdrop-blur-md border ${
-          showToast.type === 'success' ? 'bg-green-500/20 border-green-400 text-green-100' :
-          showToast.type === 'error' ? 'bg-red-500/20 border-red-400 text-red-100' :
-          showToast.type === 'warning' ? 'bg-yellow-500/20 border-yellow-400 text-yellow-100' :
-          'bg-blue-500/20 border-blue-400 text-blue-100'
-        } animate-in slide-in-from-top duration-300`}>
-          <p className="text-sm font-medium">{showToast.message}</p>
-        </div>
+    <div className={"bh ask-page " + (night ? "night" : "ivory")}>
+      {night && (
+        <aside className="rail">
+          <Brand />
+          {newQuestion}
+          <Link to="/teachings">
+            <BookOpen />
+            Explore teachings
+          </Link>
+          <button onClick={() => setPanel("Saved questions")}>
+            <Bookmark />
+            Saved
+          </button>
+          <hr />
+          <h2>Recent questions</h2>
+          <div className="history">
+            {history.length ? history : <small>Your questions will appear here.</small>}
+          </div>
+          <button className="rail-settings" onClick={() => setPanel("Preferences")}>
+            <Settings2 />
+            Preferences
+          </button>
+          <Link to="/about">About Maharaj Ji</Link>
+          <Link to="/dashboard">Dashboard</Link>
+        </aside>
       )}
-
-      {/* Glass reflection overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-yellow-200/10 to-yellow-900/5 pointer-events-none rounded-2xl"></div>
-
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between mb-4 border-b border-yellow-400/30 pb-3 relative z-10">
-        <h2 className="text-base sm:text-lg font-semibold text-yellow-300">
-          🪷 Bhakti Marg Assistant
-        </h2>
-
-        <div className="grid grid-cols-2 sm:flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setShowSettings((p) => !p)}
-            className="border-yellow-400 text-yellow-200 hover:bg-yellow-800/10 bg-yellow-400/10 px-2 sm:px-3"
-            title="Preferences"
-          >
-            <Settings2 className="w-4 h-4 sm:mr-1" /> <span className="hidden sm:inline">Preferences</span>
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={clearChat}
-            className="border-yellow-400 text-yellow-200 hover:bg-yellow-800/10 bg-yellow-400/10 px-2 sm:px-3"
-            title="Clear chat"
-          >
-            <Trash2 className="w-4 h-4 sm:mr-1" /> <span className="hidden sm:inline">Clear</span>
-          </Button>
-        </div>
-      </div>
-
-      {/* Settings Panel */}
-      {showSettings && (
-        <div className="mb-6 bg-black/60 p-4 rounded-xl border border-yellow-400/40 backdrop-blur-md relative z-10">
-          <h3 className="text-yellow-300 font-semibold mb-3">⚙️ Chat Preferences</h3>
-          <div className="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-yellow-300 mb-1">
-                Preferred Language
-              </label>
-              <select
-                value={language}
-                onChange={(e) => setLanguage(e.target.value)}
-                className="w-full p-2 rounded-lg border border-yellow-400 bg-black/70 text-yellow-100 focus:ring-2 focus:ring-yellow-400"
+      <div className="workspace">
+        <Header {...theme} openMenu={() => setPanel("Menu")}>
+          <select aria-label="Answer language" value={language} onChange={(e) => setLanguage(e.target.value)}>
+            <option value="hindi" title="हिंदी (देवनागरी)">हिंदी</option>
+            <option value="hinglish" title="Hinglish (Roman Hindi)">Hinglish</option>
+            <option value="english">English</option>
+          </select>
+        </Header>
+        <main>
+          <section className="intro">
+            {night ? (
+              <>
+                <svg aria-hidden="true" viewBox="0 0 500 112" className="ornament">
+                  <path d="M1 110Q90 53 166 89Q90 54 1 110 M250 111Q167 104 151 37Q221 35 245 103M222 82Q189 49 250 2Q311 49 278 82 M255 103Q279 35 349 37Q333 104 250 111M334 89Q410 53 499 110" />
+                </svg>
+                <h1>
+                  <span>What’s on your mind?</span>
+                  <span lang="hi">मन की बात पूछें</span>
+                </h1>
+                <p>Ask a question. Explore its sources.</p>
+              </>
+            ) : (
+              <>
+                <em>Jai Shri Radhe</em>
+                <h1>
+                  <span>A quiet space for your questions</span>
+                  <span>A space for your questions</span>
+                </h1>
+              </>
+            )}
+          </section>
+          <div className="conversation">
+            <div className="dock">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  submitQuestion(input);
+                }}
               >
-                <option value="hindi">हिंदी (देवनागरी)</option>
-                <option value="hinglish">Hinglish (Roman Hindi)</option>
-                <option value="english">English</option>
-              </select>
+                <textarea
+                  ref={editor}
+                  rows={1}
+                  aria-label="Your question"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder={night ? "Ask your next question…" : "Ask in Hindi, English or Hinglish…"}
+                  disabled={isLoading}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                      e.preventDefault();
+                      if (input.trim()) submitQuestion(input);
+                    }
+                  }}
+                />
+                <button
+                  type="button"
+                  aria-label="Preferences"
+                  title="Preferences"
+                  onClick={() => setPanel("Preferences")}
+                >
+                  <Settings2 />
+                </button>
+                <button
+                  className="solid"
+                  type="submit"
+                  disabled={isLoading || !input.trim()}
+                  aria-label="Send question"
+                >
+                  <Send />
+                </button>
+              </form>
             </div>
-
-            <div>
-              <label className="block text-sm font-medium text-yellow-300 mb-1">
-                Response Tone
-              </label>
-              <select
-                value={tone}
-                onChange={(e) => setTone(e.target.value)}
-                className="w-full p-2 rounded-lg border border-yellow-400 bg-black/70 text-yellow-100 focus:ring-2 focus:ring-yellow-400"
-              >
-                <option value="premand">Premaanand Ji Style (Devotional)</option>
-                <option value="brief">Brief & Clear</option>
-                <option value="detailed">Detailed Explanation</option>
-              </select>
+            <div className="suggestions">
+              {(night ? [1, 0, 3] : [0, 1, 2]).map((i) => {
+                const t = topics[i];
+                return (
+                  <button disabled={isLoading} key={i} onClick={() => fill(t.question)}>
+                    <t.icon />
+                    {t.name}
+                  </button>
+                );
+              })}
             </div>
-
+            <div className="thread" aria-live="polite">
+              {visible.map((m, i) => (
+                <div key={(empty ? "example" : "turn") + (first + i)} id={"turn-" + (first + i)}>
+                  {m.role === "user" ? (
+                    <div className="question">
+                      <User />
+                      <p>
+                        {m.content}
+                        <button
+                          onClick={() => toggleSave(m.content)}
+                          aria-label="Save question"
+                          aria-pressed={saved.includes(m.content)}
+                        >
+                          <Bookmark fill={saved.includes(m.content) ? "currentColor" : "none"} />
+                        </button>
+                      </p>
+                    </div>
+                  ) : (
+                    <Answer
+                      message={m}
+                      language={language}
+                      play={setActiveSource}
+                      askExample={() => submitQuestion(example.question)}
+                    />
+                  )}
+                </div>
+              ))}
+              {isLoading && (
+                <div role="status">
+                  <Loader2 className="animate-spin" />
+                  Searching the teachings…
+                </div>
+              )}
+            </div>
           </div>
-
-        </div>
-      )}
-
-      <VideoSectionPlayer source={activeSource} onClose={() => setActiveSource(null)} />
-
-      {/* Chat Section */}
-      <div className="space-y-5 mb-5 h-[58vh] min-h-[360px] overflow-y-auto px-1 sm:px-2 relative z-10 scroll-smooth">
-        {messages.length === 0 && (
-          <div className="text-center py-10">
-            <p className="text-yellow-500 italic mb-4">
-              Hi! Jo dil mein hai, apne words mein bataiye—Hindi, English ya Hinglish.
-            </p>
-            <p className="text-yellow-400/70 text-sm">
-              Type your question below. Press Enter to send, or Shift + Enter for a new line.
-            </p>
-          </div>
-        )}
-
-        {messages.map((message, index) => (
-          <MessageBubble key={index} message={message} onPlaySource={setActiveSource} language={language} />
-        ))}
-
-        {isLoading && (
-          <div className="flex flex-col items-center justify-center py-8 space-y-3">
-            <Loader2 className="w-8 h-8 text-yellow-400 animate-spin" />
-            <p className="text-yellow-300 text-sm animate-pulse">Searching through teachings...</p>
-          </div>
-        )}
-
-        <div ref={chatEndRef} />
+          {!night && (
+            <aside className="explore">
+              <h2>Explore teachings</h2>
+              {categories}
+              <hr />
+              <h2>{saved.length ? "Saved questions" : "Suggested question"}</h2>
+              {saved.length ? (
+                bookmarks
+              ) : (
+                <div className="saved-item">
+                  <button onClick={() => toggleSave(topics[1].question)} title="Save suggested question">
+                    <Bookmark />
+                  </button>
+                  <button onClick={() => fill(topics[1].question)}>
+                    {topics[1].question}
+                    <ChevronRight />
+                  </button>
+                </div>
+              )}
+              <svg viewBox="0 0 250 100" aria-hidden="true" className="pond">
+                <path d="M0 88q30-9 80 0M25 77q15-9 95 4M78 64c38-18 58 25 100 0M136 87c33 8 68-18 102-2M205 73q18-10 44 0M175 78Q185 60 174 46Q141 23 174 1Q201 28 174 46M164 12L153 6Q146 32 174 46Q206 31 199 6L185 12M152 22Q140 12 131 15Q143 51 174 46Q210 49 218 14Q211 13 199 22M149 40Q132 36 121 46Q150 70 174 46Q201 66 225 40Q211 33 200 40" />
+              </svg>
+            </aside>
+          )}
+        </main>
       </div>
-
-      {/* Input Section */}
-      <div className="space-y-4 relative z-10">
-        <div className="relative">
-          <Textarea
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="What's on your mind? Apne words mein likhiye..."
-            className="min-h-[88px] sm:min-h-[100px] resize-none bg-black/40 border-yellow-400/60 focus:ring-2 focus:ring-yellow-400/70 focus:border-yellow-500 transition-all rounded-xl text-yellow-100 placeholder:text-yellow-300/50 backdrop-blur-lg"
-            disabled={isLoading}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                handleSubmit();
-              }
-            }}
-          />
-        </div>
-
-        <Button
-          onClick={handleSubmit}
-          disabled={isLoading || !input.trim()}
-          className="w-full bg-gradient-to-r from-yellow-500 via-amber-400 to-yellow-300 hover:opacity-90 transition-opacity text-black font-semibold tracking-wide rounded-xl py-5 sm:py-6 shadow-[0_0_20px_rgba(255,215,0,0.4)] disabled:opacity-50"
-          size="lg"
-        >
-          {isLoading ? (
+      {panel && (
+        <Modal title={panel} close={close}>
+          {panel === "Menu" && (
             <>
-              <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-              Processing...
-            </>
-          ) : (
-            <>
-              <Send className="w-5 h-5 mr-2" />
-              Ask Maharaj Ji
+              {newQuestion}
+              <PageLinks />
+              <button onClick={() => setPanel("Saved questions")}>Saved questions</button>
+              {categories}
             </>
           )}
-        </Button>
-      </div>
-
-      {/* Status Bar */}
-      <div className="mt-4 text-center text-xs text-yellow-400/60 relative z-10">
-        <span>Messages: {messages.length} | Language: {language}</span>
-      </div>
+          {panel === "Saved questions" &&
+            (saved.length ? bookmarks : <p>Use the bookmark beside a question to save it here.</p>)}
+          {panel === "Preferences" && (
+            <>
+              <label>
+                Response tone
+                <select value={tone} onChange={(e) => setTone(e.target.value)}>
+                  <option value="premand">Devotional</option>
+                  <option value="brief">Brief & clear</option>
+                  <option value="detailed">Detailed explanation</option>
+                </select>
+              </label>
+              <Link to="/dashboard">Dashboard</Link>
+              {newQuestion}
+              <button
+                disabled={isLoading || !messages.length}
+                onClick={() => {
+                  setMessages([]);
+                  setFirst(0);
+                  close();
+                }}
+              >
+                <Trash2 />
+                Clear history
+              </button>
+            </>
+          )}
+          {(panel === "Menu" || panel === "Preferences") && recent.length > 0 && (
+            <>
+              <h2>Recent questions</h2>
+              <div className="history">{history}</div>
+            </>
+          )}
+        </Modal>
+      )}
+      {activeSource && (
+        <Modal title={activeSource.title || "Pravachan"} close={() => setActiveSource(null)}>
+          <VideoSectionPlayer source={activeSource} />
+        </Modal>
+      )}
     </div>
   );
 };
