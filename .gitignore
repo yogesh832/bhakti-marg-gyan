@@ -34,3 +34,4 @@ mobile/*.aab
 *.njsproj
 *.sln
 *.sw?
+*.tar.gz
