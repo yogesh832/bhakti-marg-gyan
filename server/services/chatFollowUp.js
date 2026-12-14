@@ -1,3 +1,4 @@
+const { resolveReplyLanguage } = require('./replyLanguage');
 const VALID_INTENTS = new Set(["SAME_CONTEXT", "NEW_SEARCH", "NEW_TOPIC"]);
 
 function formatHistoryForClassifier(history = []) {
@@ -66,6 +67,9 @@ async function classifyAndResolveFollowUp({
   }
 
   const hasPreviousSources = Array.isArray(previousSources) && previousSources.length > 0;
+  if (hasPreviousSources && resolveReplyLanguage(question).only) {
+    return { intent: 'SAME_CONTEXT', standaloneHindiQuery: '' };
+  }
   const prompt = `You are a chat-routing classifier for a spiritual Q&A assistant.
 Given the recent conversation and the latest user message, classify the intent and output ONLY valid JSON.
 Understand everyday Hindi, Hinglish, English, slang and abbreviations. For search queries, express the real concern in natural Hindi rather than translating slang word-for-word. Preserve negations, conditions and relationships. Do not diagnose, add a problem or insert advice.

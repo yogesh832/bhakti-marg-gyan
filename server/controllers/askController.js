@@ -252,8 +252,10 @@ User message: ${question}`;
   return /[ऀ-ॿ]/.test(text) ? text : question;
 }, { preserveDevanagari: false });
 
+const { resolveReplyLanguage } = require('../services/replyLanguage');
 const getLanguageInstruction = (language, question = '') => {  const instructions = {
-    hindi: "जवाब हिंदी में दें।",
+    hindi: "पूरा जवाब सरल हिंदी में, देवनागरी लिपि में लिखें। Roman Hindi या English में उत्तर न दें। Citation tags [Source N] ज्यों के त्यों रखें। पिछला उत्तर किसी और भाषा में हो तब भी हिंदी में ही लिखें।",
+    hinglish: "Write the entire answer in simple Hinglish (Hindi in Roman letters), not Devanagari or fully English. Preserve [Source N] citation tags.",
     english: "Answer in English.",
     tamil: "பதிலை தமிழில் கொடுங்கள்.",
     malayalam: "ഉത്തരം മലയാളത്തിൽ നൽകുക.",
@@ -305,12 +307,15 @@ const formatSources = (matches) =>
 const noAnswerText = (language) => {
   const messages = {
     hindi: "अभी ऐसा प्रवचन नहीं मिला जिससे आपकी बात का सही जवाब दे सकूँ। थोड़ा और बताएँ—किस स्थिति में ऐसा हो रहा है?",
+    hinglish: "Abhi aisa pravachan nahi mila jisse aapki baat ka sahi jawab de sakun. Thoda aur batayein—kis situation mein aisa ho raha hai?",
     default: "I couldn't find a teaching that answers this clearly yet. Could you tell me a little more about what's happening?"
   };
   return messages[language] || messages.default;
 };
 
 const noSupportedAnswerText = (language, question) =>
+  language === "hinglish" ? "Jo pravachan mile hain, unse is baat ka pakka jawab nahi ban raha. Aap situation ke baare mein thoda aur batayein."
+  :
   language === "hindi" || (language === "auto" && /[ऀ-ॿ]/.test(question))
     ? "जो प्रवचन मिले हैं, उनसे इस बात का पक्का जवाब नहीं बन रहा। आप थोड़ा और बताएँ—किस स्थिति में ऐसा हो रहा है?"
     : "The passages I found don't answer this clearly. Could you tell me a little more about the situation?";
@@ -401,7 +406,7 @@ const askFromIndexedTranscripts = async (req, res) => {
   try {
     const {
       question,
-      language = "auto",
+      language: requestedLanguage = "hindi",
       tone = "premand",
       history = [],
       previousSources = [],
@@ -411,9 +416,17 @@ const askFromIndexedTranscripts = async (req, res) => {
       return res.status(400).json({ error: "Question is required" });
     }
 
+    const languageRequest = resolveReplyLanguage(question, requestedLanguage);
+    const language = languageRequest.language;
+    if (languageRequest.only && (!Array.isArray(previousSources) || !previousSources.length)) {
+      const previousUser = Array.isArray(history) ? [...history].reverse().find(m => m?.role === 'user') : null;
+      const previousConversation = previousUser && smallTalkReply(previousUser.content, language);
+      const answer = previousConversation?.answer || ({ hindi: 'किस जवाब को हिंदी में लिखूँ? अपना सवाल या पिछला जवाब भेज दें।', hinglish: 'Kis jawab ko Hinglish mein likhun? Apna sawal ya pichhla jawab bhej dein.', english: 'Which answer would you like in English? Please send your question or the previous answer.' })[language];
+      return res.json({ success: true, language, intent: 'language', retrievalMode: 'conversation', answer, sources: [], sourceCount: 0, providers: [], timing: { totalMs: Date.now() - requestStart } });
+    }
     const conversation = smallTalkReply(question, language);
     if (conversation) {
-      return res.json({ success: true, intent: conversation.intent,
+      return res.json({ success: true, language, intent: conversation.intent,
         retrievalMode: 'conversation', totalVideos: corpusStats.videos,
         candidateVideos: 0, providers: [], answer: conversation.answer,
         sources: [], sourceCount: 0,
@@ -515,6 +528,7 @@ const askFromIndexedTranscripts = async (req, res) => {
         candidateVideos: candidateCount,
         providers: [],
         answer: noAnswerText(language),
+        language,
         sources: [],
         sourceCount: 0,
         timing: { translationMs, retrievalMs, aiMs: 0, totalMs: Date.now() - requestStart },
@@ -565,6 +579,8 @@ USER QUESTION: ${question}${
         : ""
     }
 
+${languageRequest.only ? 'The user requests a language change only. Rewrite the PREVIOUS ASSISTANT ANSWER in the requested language and script, preserving its meaning and supported citations. Do not claim it was already in that language, and do not switch to another language.' : ''}
+
 RETRIEVED SOURCES:
 ${formatSources(matches)}
 
@@ -593,6 +609,7 @@ ANSWER:`;
       providers: [provider],
       understanding: { concepts: searchPlan.concepts, version: searchPlan.version },
       answer,
+      language,
       sources: cited.sources.map((match) => ({
         videoId: match.videoId,
         title: match.title,

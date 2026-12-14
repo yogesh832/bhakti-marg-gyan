@@ -38,7 +38,7 @@ function smallTalkReply(question, language = 'auto') {
   else if (/^(?:help|help me|can you help me|what can you do|kya puchu|kya puch sakta hu|kuch puchna hai|एक सवाल है|क्या पूछूं|मदद चाहिए)$/u.test(text)) intent = 'help';
   if (!intent) return null;
   const romanHindi = /\b(?:tum|aap|kaun|ho|kaise|kya|puchu|puchna|radhe|namaste|shukriya|dhanyawad|ram)\b/i.test(text);
-  const mode = language === 'english' ? 'english'
+  const mode = language === 'hinglish' ? 'hinglish' : language === 'english' ? 'english'
     : language === 'hindi' || /[ऀ-ॿ]/u.test(question) ? 'hindi' : romanHindi ? 'hinglish' : 'english';
   const replies = {
     hindi: {

@@ -18,8 +18,11 @@ Maharaj Ji or a saint. `POST /api/ask` accepts the original message and history.
 5. Only cited passages are published as teaching references. Unsupported answers
    remain honest requests for more context. Existing follow-up context is retained.
 
-New visitors default to Auto language; explicit saved preferences are preserved.
-Hinglish questions can receive simple Roman-script Hinglish responses. This is a
+New visitors default to Hindi in Devanagari. The three reply modes are Hindi,
+Roman-script Hinglish and English; explicit saved preferences are preserved.
+Explicit commands such as "hindi m likh k do" override the selected preference
+and reuse the previous answer's sources without a new search or classifier call.
+The response includes the resolved `language` so the UI remembers the switch. This is a
 spiritual transcript assistant with normal conversation, not an unrestricted
 general-knowledge chatbot or a medical diagnosis system.
 

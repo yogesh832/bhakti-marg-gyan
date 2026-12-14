@@ -277,7 +277,7 @@ const ChatBox = () => {
   const [activeSource, setActiveSource] = useState(null);
 
   // Preferences
-  const [language, setLanguage] = useState("auto");
+  const [language, setLanguage] = useState("hindi");
   const [tone, setTone] = useState("premand");
   
   const chatEndRef = useRef(null);
@@ -313,7 +313,7 @@ const ChatBox = () => {
     if (savedPrefs) {
       try {
         const prefs = JSON.parse(savedPrefs);
-        setLanguage(prefs.language || "auto");
+        setLanguage(["hindi", "hinglish", "english"].includes(prefs.language) ? prefs.language : "hindi");
         setTone(prefs.tone || "premand");
       } catch (e) {
         console.error("Failed to load preferences", e);
@@ -352,7 +352,7 @@ const ChatBox = () => {
             }))
         : [];
       const lastCitedAssistant = Array.isArray(conversationHistory)
-        ? [...conversationHistory].reverse().find((m) => m?.role === "assistant" && Array.isArray(m.sources) && m.sources.length > 0)
+        ? [...conversationHistory].reverse().find((m) => m?.role === "assistant")
         : null;
 
       const response = await fetch(`${API_BASE_URL}/api/ask`, {
@@ -363,11 +363,12 @@ const ChatBox = () => {
           language: languageOverride || language,
           tone,
           history: recentHistory,
-          previousSources: lastCitedAssistant ? lastCitedAssistant.sources : [],
+          previousSources: Array.isArray(lastCitedAssistant?.sources) ? lastCitedAssistant.sources : [],
         }),
       });
 
       const data = await response.json();
+      if (["hindi", "hinglish", "english"].includes(data?.language)) setLanguage(data.language);
       if (!response.ok || data?.success === false || data?.error) {
         throw new Error(data?.error || data?.message || "Server se response nahi aa raha. Dobara try karein.");
       }
@@ -486,14 +487,9 @@ const ChatBox = () => {
                 onChange={(e) => setLanguage(e.target.value)}
                 className="w-full p-2 rounded-lg border border-yellow-400 bg-black/70 text-yellow-100 focus:ring-2 focus:ring-yellow-400"
               >
-                <option value="auto">Auto Detect</option>
-                <option value="hindi">Hindi (हिंदी)</option>
+                <option value="hindi">हिंदी (देवनागरी)</option>
+                <option value="hinglish">Hinglish (Roman Hindi)</option>
                 <option value="english">English</option>
-                <option value="tamil">Tamil (தமிழ்)</option>
-                <option value="malayalam">Malayalam (മലയാളം)</option>
-                <option value="bengali">Bengali (বাংলা)</option>
-                <option value="gujarati">Gujarati (ગુજરાતી)</option>
-                <option value="kannada">Kannada (ಕನ್ನಡ)</option>
               </select>
             </div>
 
