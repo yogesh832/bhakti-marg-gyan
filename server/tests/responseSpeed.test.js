@@ -52,6 +52,9 @@ test('Neon-only empty retrieval never touches Mongo or answer AI; reports end-to
   process.env.TRANSCRIPT_SEARCH_PROVIDER = 'neon';
   const neon = require('../services/neonRetrievalService');
   const Video = require('../models/videoModel');
+  // neonDb loads dotenv; clear again after those imports, before SDK creation.
+  keys.forEach(k => delete process.env[k]);
+  process.env.TRANSCRIPT_SEARCH_PROVIDER = 'neon';
   const originalSearch = neon.searchNeonChunks, originalAggregate = Video.aggregate;
   neon.searchNeonChunks = async () => [];
   Video.aggregate = () => { throw new Error('Mongo bypass regression'); };
@@ -89,7 +92,7 @@ test('Neon ranking limits candidates before continuation joins and preserves sou
   process.env.DATABASE_URL = 'test';
   db.query = async (sql, params) => {
     assert.ok(sql.indexOf('LIMIT $2') < sql.indexOf('LEFT JOIN'));
-    assert.ok(sql.includes('ORDER BY phrase_matches DESC'));
+    assert.ok(sql.includes('phrase_matches DESC'));
     assert.ok(Array.isArray(params[2]));
     return { rows: [{ video_id: 'v1', start_time: 12.5, end_time: 40,
       text: 'source text', rank: 1, chunk_index: 2, continuation: 'a'.repeat(40), continuation_end_time: 70 }] };

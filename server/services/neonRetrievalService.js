@@ -10,26 +10,41 @@ function normalizeQueryText(text = "") {
     .trim();
 }
 
-async function searchNeonChunks(question, limit = 7) {
+async function searchNeonChunks(question, limit = 7, searchPlan = {}) {
   if (!process.env.DATABASE_URL) return [];
 
   const cleanQ = normalizeQueryText(question);
   if (!cleanQ) return [];
-  const searchQuery = buildSearchQuery(question);
+  const literalQuery = buildSearchQuery(question);
+  const groups = (searchPlan.groups || []).slice(0, 2).map(group =>
+    group.filter(term => /^[\p{L}\p{M}\p{N}]+$/u.test(term)).slice(0, 3)
+      .map(term => `${term}:*`).join(' | ')).filter(Boolean);
+  const semanticQuery = groups.map(group => `(${group})`).join(' & ');
+  const searchQuery = semanticQuery && literalQuery
+    ? `(${literalQuery}) | (${semanticQuery})` : semanticQuery || literalQuery;
   if (!searchQuery) return [];
 
   try {
     // Rank/limit matching chunks before fetching video metadata and continuations.
     const ftsSql = `
-      WITH phrases AS MATERIALIZED (
+      WITH concepts AS MATERIALIZED (
+        SELECT to_tsquery('simple', concept) AS query FROM unnest($4::text[]) AS concept
+      ), phrases AS MATERIALIZED (
         SELECT to_tsquery('simple', phrase) AS query FROM unnest($3::text[]) AS phrase
-      ), ranked AS MATERIALIZED (
-        SELECT c.*, ts_rank_cd(to_tsvector('simple', c.text), to_tsquery('simple', $1), 2) AS rank,
-          (SELECT count(*) FROM phrases p WHERE to_tsvector('simple', c.text) @@ p.query) AS phrase_matches
+      ), candidates AS MATERIALIZED (
+        SELECT c.*, to_tsvector('simple', c.text) AS document,
+          ts_rank_cd(to_tsvector('simple', c.text), to_tsquery('simple', $1), 2) AS rank
         FROM transcript_chunks c
         WHERE to_tsvector('simple', c.text) @@ to_tsquery('simple', $1)
           AND EXISTS (SELECT 1 FROM videos v WHERE v.video_id = c.video_id AND v.status = 'done')
-        ORDER BY phrase_matches DESC, rank DESC, c.video_id, c.chunk_index
+        ORDER BY rank DESC, c.video_id, c.chunk_index
+        LIMIT $5
+      ), ranked AS MATERIALIZED (
+        SELECT c.*,
+          (SELECT count(*) FROM concepts g WHERE c.document @@ g.query) AS concept_matches,
+          (SELECT count(*) FROM phrases p WHERE c.document @@ p.query) AS phrase_matches
+        FROM candidates c
+        ORDER BY concept_matches DESC, phrase_matches DESC, rank DESC, c.video_id, c.chunk_index
         LIMIT $2
       )
       SELECT 
@@ -50,17 +65,18 @@ async function searchNeonChunks(question, limit = 7) {
       FROM ranked c
       JOIN videos v ON v.video_id = c.video_id
       LEFT JOIN transcript_chunks next_c ON next_c.video_id = c.video_id AND next_c.chunk_index = c.chunk_index + 1
-      ORDER BY c.phrase_matches DESC, c.rank DESC, c.video_id, c.chunk_index;
+      ORDER BY c.concept_matches DESC, c.phrase_matches DESC, c.rank DESC, c.video_id, c.chunk_index;
     `;
 
     const phraseQueries = buildPhraseQueries(question);
-    let res = await query(ftsSql, [searchQuery, limit, phraseQueries]);
+    const candidateBudget = Math.max(200, Math.min(500, limit * 40));
+    let res = await query(ftsSql, [searchQuery, limit, phraseQueries, groups, candidateBudget]);
 
     // 1b. If strict AND query yields no hits, broaden to OR so multi-concept questions still match
     if (!res.rows || res.rows.length === 0) {
       const broadQuery = buildBroadSearchQuery(question);
       if (broadQuery && broadQuery !== searchQuery) {
-        res = await query(ftsSql, [broadQuery, limit, phraseQueries]);
+        res = await query(ftsSql, [broadQuery, limit, phraseQueries, groups, candidateBudget]);
       }
     }
 

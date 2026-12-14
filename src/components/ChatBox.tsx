@@ -517,7 +517,7 @@ const ChatBox = () => {
   const [liveConversationActive, setLiveConversationActive] = useState(false);
 
   // Preferences
-  const [language, setLanguage] = useState("hindi");
+  const [language, setLanguage] = useState("auto");
   const [tone, setTone] = useState("premand");
   const [voiceEnabled, setVoiceEnabled] = useState(true);
   const [voiceGender, setVoiceGender] = useState("male");
@@ -563,7 +563,7 @@ const ChatBox = () => {
     if (savedPrefs) {
       try {
         const prefs = JSON.parse(savedPrefs);
-        setLanguage(prefs.language || "hindi");
+        setLanguage(prefs.language || "auto");
         setTone(prefs.tone || "premand");
         setVoiceEnabled(prefs.voiceEnabled !== undefined ? prefs.voiceEnabled : true);
         setVoiceGender(prefs.voiceGender || "male");
@@ -1206,7 +1206,7 @@ const ChatBox = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between mb-4 border-b border-yellow-400/30 pb-3 relative z-10">
         <h2 className="text-base sm:text-lg font-semibold text-yellow-300">
-          🕉️ Premaanand Ji Chat Assistant
+          🪷 Bhakti Marg Assistant
         </h2>
 
         <div className="grid grid-cols-3 sm:flex items-center gap-2">
@@ -1381,7 +1381,7 @@ const ChatBox = () => {
         {messages.length === 0 && (
           <div className="text-center py-10">
             <p className="text-yellow-500 italic mb-4">
-              🙏 Ask your first question about Maharaj Ji's teachings.
+              Hi! Jo dil mein hai, apne words mein bataiye—Hindi, English ya Hinglish.
             </p>
             <p className="text-yellow-400/70 text-sm">
               You can type or use the microphone button to speak your question
@@ -1438,7 +1438,7 @@ const ChatBox = () => {
           <Textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder={liveVoiceMode ? "Live voice is on. Speak or type your question..." : "Ask your question... type or use mic"}
+            placeholder={liveVoiceMode ? "Live voice is on. Speak or type your question..." : "What's on your mind? Apne words mein likhiye..."}
             className="min-h-[88px] sm:min-h-[100px] pr-14 resize-none bg-black/40 border-yellow-400/60 focus:ring-2 focus:ring-yellow-400/70 focus:border-yellow-500 transition-all rounded-xl text-yellow-100 placeholder:text-yellow-300/50 backdrop-blur-lg"
             disabled={isLoading || isListening}
             onKeyDown={(e) => {

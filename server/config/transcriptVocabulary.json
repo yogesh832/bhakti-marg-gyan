@@ -1,0 +1,3438 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-14T02:09:41.222Z",
+  "corpus": {
+    "chunks": 113380,
+    "videos": 1422
+  },
+  "uniqueHindiTerms": 76455,
+  "concepts": {
+    "anger": [
+      {
+        "term": "क्रोध",
+        "chunks": 2259,
+        "occurrences": 6790
+      },
+      {
+        "term": "गुस्सा",
+        "chunks": 567,
+        "occurrences": 1733
+      },
+      {
+        "term": "रोष",
+        "chunks": 45,
+        "occurrences": 107
+      }
+    ],
+    "overthinking": [
+      {
+        "term": "चिंतन",
+        "chunks": 7458,
+        "occurrences": 26013
+      },
+      {
+        "term": "विचार",
+        "chunks": 3831,
+        "occurrences": 10573
+      },
+      {
+        "term": "चिंता",
+        "chunks": 2314,
+        "occurrences": 6098
+      }
+    ],
+    "anxiety": [
+      {
+        "term": "चिंता",
+        "chunks": 2314,
+        "occurrences": 6098
+      },
+      {
+        "term": "अशांति",
+        "chunks": 513,
+        "occurrences": 1333
+      },
+      {
+        "term": "घबराहट",
+        "chunks": 180,
+        "occurrences": 507
+      }
+    ],
+    "heartbreak": [
+      {
+        "term": "मोह",
+        "chunks": 2141,
+        "occurrences": 6223
+      },
+      {
+        "term": "आसक्ति",
+        "chunks": 972,
+        "occurrences": 3014
+      },
+      {
+        "term": "वियोग",
+        "chunks": 138,
+        "occurrences": 371
+      }
+    ],
+    "relationships": [
+      {
+        "term": "प्रेम",
+        "chunks": 6655,
+        "occurrences": 25452
+      },
+      {
+        "term": "विवाह",
+        "chunks": 182,
+        "occurrences": 490
+      },
+      {
+        "term": "संबंध",
+        "chunks": 1777,
+        "occurrences": 5279
+      }
+    ],
+    "loneliness": [
+      {
+        "term": "अकेला",
+        "chunks": 212,
+        "occurrences": 524
+      },
+      {
+        "term": "एकांत",
+        "chunks": 1406,
+        "occurrences": 3983
+      },
+      {
+        "term": "दुख",
+        "chunks": 6487,
+        "occurrences": 20589
+      }
+    ],
+    "sadness": [
+      {
+        "term": "दुख",
+        "chunks": 6487,
+        "occurrences": 20589
+      },
+      {
+        "term": "उदासी",
+        "chunks": 69,
+        "occurrences": 174
+      },
+      {
+        "term": "सुख",
+        "chunks": 8824,
+        "occurrences": 29606
+      }
+    ],
+    "comparison": [
+      {
+        "term": "ईर्ष्या",
+        "chunks": 266,
+        "occurrences": 853
+      },
+      {
+        "term": "तुलना",
+        "chunks": 52,
+        "occurrences": 120
+      },
+      {
+        "term": "द्वेष",
+        "chunks": 890,
+        "occurrences": 2644
+      }
+    ],
+    "ego": [
+      {
+        "term": "अहंकार",
+        "chunks": 2771,
+        "occurrences": 9925
+      },
+      {
+        "term": "अभिमान",
+        "chunks": 1230,
+        "occurrences": 3925
+      },
+      {
+        "term": "घमंड",
+        "chunks": 27,
+        "occurrences": 73
+      }
+    ],
+    "phone_habit": [
+      {
+        "term": "मोबाइल",
+        "chunks": 1160,
+        "occurrences": 3813
+      },
+      {
+        "term": "फोन",
+        "chunks": 254,
+        "occurrences": 690
+      },
+      {
+        "term": "आदत",
+        "chunks": 248,
+        "occurrences": 635
+      }
+    ],
+    "addiction": [
+      {
+        "term": "नशा",
+        "chunks": 980,
+        "occurrences": 2595
+      },
+      {
+        "term": "व्यसन",
+        "chunks": 613,
+        "occurrences": 1799
+      },
+      {
+        "term": "शराब",
+        "chunks": 1278,
+        "occurrences": 3343
+      }
+    ],
+    "lust": [
+      {
+        "term": "वासना",
+        "chunks": 1001,
+        "occurrences": 2686
+      },
+      {
+        "term": "कामना",
+        "chunks": 1534,
+        "occurrences": 4997
+      },
+      {
+        "term": "इंद्रिय",
+        "chunks": 433,
+        "occurrences": 1070
+      }
+    ],
+    "discipline": [
+      {
+        "term": "आलस्य",
+        "chunks": 141,
+        "occurrences": 380
+      },
+      {
+        "term": "अभ्यास",
+        "chunks": 2392,
+        "occurrences": 8025
+      },
+      {
+        "term": "प्रयत्न",
+        "chunks": 220,
+        "occurrences": 578
+      }
+    ],
+    "study": [
+      {
+        "term": "पढ़ाई",
+        "chunks": 978,
+        "occurrences": 2806
+      },
+      {
+        "term": "अध्ययन",
+        "chunks": 240,
+        "occurrences": 648
+      },
+      {
+        "term": "विद्यार्थी",
+        "chunks": 385,
+        "occurrences": 1002
+      }
+    ],
+    "career": [
+      {
+        "term": "नौकरी",
+        "chunks": 905,
+        "occurrences": 2259
+      },
+      {
+        "term": "कार्य",
+        "chunks": 3779,
+        "occurrences": 11401
+      },
+      {
+        "term": "कर्म",
+        "chunks": 8125,
+        "occurrences": 31906
+      }
+    ],
+    "focus": [
+      {
+        "term": "एकाग्र",
+        "chunks": 332,
+        "occurrences": 832
+      },
+      {
+        "term": "एकाग्रता",
+        "chunks": 456,
+        "occurrences": 1360
+      },
+      {
+        "term": "भटक",
+        "chunks": 218,
+        "occurrences": 537
+      }
+    ],
+    "sleep": [
+      {
+        "term": "नींद",
+        "chunks": 487,
+        "occurrences": 1720
+      },
+      {
+        "term": "सोना",
+        "chunks": 478,
+        "occurrences": 1283
+      },
+      {
+        "term": "रात",
+        "chunks": 1616,
+        "occurrences": 4158
+      }
+    ],
+    "confidence": [
+      {
+        "term": "विश्वास",
+        "chunks": 2491,
+        "occurrences": 7687
+      },
+      {
+        "term": "हिम्मत",
+        "chunks": 494,
+        "occurrences": 1174
+      },
+      {
+        "term": "प्रयत्न",
+        "chunks": 220,
+        "occurrences": 578
+      }
+    ],
+    "guilt": [
+      {
+        "term": "पश्चाताप",
+        "chunks": 233,
+        "occurrences": 588
+      },
+      {
+        "term": "क्षमा",
+        "chunks": 1070,
+        "occurrences": 3546
+      },
+      {
+        "term": "पाप",
+        "chunks": 6503,
+        "occurrences": 21950
+      }
+    ],
+    "forgiveness": [
+      {
+        "term": "क्षमा",
+        "chunks": 1070,
+        "occurrences": 3546
+      },
+      {
+        "term": "अपराध",
+        "chunks": 2294,
+        "occurrences": 7270
+      },
+      {
+        "term": "पश्चाताप",
+        "chunks": 233,
+        "occurrences": 588
+      }
+    ],
+    "devotion": [
+      {
+        "term": "भजन",
+        "chunks": 15807,
+        "occurrences": 56128
+      },
+      {
+        "term": "भक्ति",
+        "chunks": 6724,
+        "occurrences": 21970
+      },
+      {
+        "term": "पूजा",
+        "chunks": 2290,
+        "occurrences": 7459
+      }
+    ],
+    "chanting": [
+      {
+        "term": "जप",
+        "chunks": 16324,
+        "occurrences": 55158
+      },
+      {
+        "term": "भजन",
+        "chunks": 15807,
+        "occurrences": 56128
+      },
+      {
+        "term": "नाम",
+        "chunks": 30383,
+        "occurrences": 126038
+      }
+    ],
+    "meditation": [
+      {
+        "term": "ध्यान",
+        "chunks": 4030,
+        "occurrences": 11152
+      },
+      {
+        "term": "एकाग्रता",
+        "chunks": 456,
+        "occurrences": 1360
+      },
+      {
+        "term": "अभ्यास",
+        "chunks": 2392,
+        "occurrences": 8025
+      }
+    ],
+    "faith": [
+      {
+        "term": "श्रद्धा",
+        "chunks": 1457,
+        "occurrences": 4781
+      },
+      {
+        "term": "विश्वास",
+        "chunks": 2491,
+        "occurrences": 7687
+      },
+      {
+        "term": "भगवान",
+        "chunks": 48960,
+        "occurrences": 215473
+      }
+    ],
+    "purpose": [
+      {
+        "term": "जीवन",
+        "chunks": 13265,
+        "occurrences": 37933
+      },
+      {
+        "term": "उद्देश्य",
+        "chunks": 750,
+        "occurrences": 2422
+      },
+      {
+        "term": "मनुष्य",
+        "chunks": 3131,
+        "occurrences": 8230
+      }
+    ]
+  },
+  "frequentTerms": [
+    {
+      "word": "है",
+      "ndoc": 104530,
+      "nentry": 930760
+    },
+    {
+      "word": "तो",
+      "ndoc": 95435,
+      "nentry": 572944
+    },
+    {
+      "word": "में",
+      "ndoc": 85069,
+      "nentry": 425213
+    },
+    {
+      "word": "नहीं",
+      "ndoc": 80939,
+      "nentry": 399772
+    },
+    {
+      "word": "के",
+      "ndoc": 73454,
+      "nentry": 316122
+    },
+    {
+      "word": "और",
+      "ndoc": 72783,
+      "nentry": 287544
+    },
+    {
+      "word": "हो",
+      "ndoc": 71945,
+      "nentry": 327430
+    },
+    {
+      "word": "से",
+      "ndoc": 69288,
+      "nentry": 289832
+    },
+    {
+      "word": "का",
+      "ndoc": 67773,
+      "nentry": 279697
+    },
+    {
+      "word": "हैं",
+      "ndoc": 65201,
+      "nentry": 289375
+    },
+    {
+      "word": "की",
+      "ndoc": 63176,
+      "nentry": 258158
+    },
+    {
+      "word": "को",
+      "ndoc": 56519,
+      "nentry": 209204
+    },
+    {
+      "word": "कि",
+      "ndoc": 50983,
+      "nentry": 169796
+    },
+    {
+      "word": "हम",
+      "ndoc": 49481,
+      "nentry": 187485
+    },
+    {
+      "word": "जो",
+      "ndoc": 49413,
+      "nentry": 165985
+    },
+    {
+      "word": "भगवान",
+      "ndoc": 48960,
+      "nentry": 215473
+    },
+    {
+      "word": "कर",
+      "ndoc": 44062,
+      "nentry": 145496
+    },
+    {
+      "word": "वो",
+      "ndoc": 42952,
+      "nentry": 144675
+    },
+    {
+      "word": "भी",
+      "ndoc": 41994,
+      "nentry": 140495
+    },
+    {
+      "word": "आप",
+      "ndoc": 39518,
+      "nentry": 146455
+    },
+    {
+      "word": "ही",
+      "ndoc": 39032,
+      "nentry": 118884
+    },
+    {
+      "word": "ना",
+      "ndoc": 38465,
+      "nentry": 132624
+    },
+    {
+      "word": "रहे",
+      "ndoc": 38195,
+      "nentry": 130557
+    },
+    {
+      "word": "जी",
+      "ndoc": 37502,
+      "nentry": 179947
+    },
+    {
+      "word": "कोई",
+      "ndoc": 34583,
+      "nentry": 113859
+    },
+    {
+      "word": "एक",
+      "ndoc": 33520,
+      "nentry": 116310
+    },
+    {
+      "word": "जब",
+      "ndoc": 33454,
+      "nentry": 96405
+    },
+    {
+      "word": "ये",
+      "ndoc": 31367,
+      "nentry": 94982
+    },
+    {
+      "word": "नाम",
+      "ndoc": 30383,
+      "nentry": 126038
+    },
+    {
+      "word": "अगर",
+      "ndoc": 29480,
+      "nentry": 79849
+    },
+    {
+      "word": "अब",
+      "ndoc": 29344,
+      "nentry": 89409
+    },
+    {
+      "word": "पर",
+      "ndoc": 29035,
+      "nentry": 82840
+    },
+    {
+      "word": "यह",
+      "ndoc": 27951,
+      "nentry": 87720
+    },
+    {
+      "word": "बात",
+      "ndoc": 27633,
+      "nentry": 83563
+    },
+    {
+      "word": "अपने",
+      "ndoc": 27563,
+      "nentry": 82534
+    },
+    {
+      "word": "क्या",
+      "ndoc": 26964,
+      "nentry": 81797
+    },
+    {
+      "word": "सब",
+      "ndoc": 26665,
+      "nentry": 79618
+    },
+    {
+      "word": "जैसे",
+      "ndoc": 25724,
+      "nentry": 67115
+    },
+    {
+      "word": "रहा",
+      "ndoc": 24919,
+      "nentry": 81627
+    },
+    {
+      "word": "फिर",
+      "ndoc": 23701,
+      "nentry": 70378
+    },
+    {
+      "word": "होता",
+      "ndoc": 23591,
+      "nentry": 73339
+    },
+    {
+      "word": "ऐसे",
+      "ndoc": 23313,
+      "nentry": 66290
+    },
+    {
+      "word": "बहुत",
+      "ndoc": 23122,
+      "nentry": 70104
+    },
+    {
+      "word": "लिए",
+      "ndoc": 22889,
+      "nentry": 67204
+    },
+    {
+      "word": "करते",
+      "ndoc": 21322,
+      "nentry": 62439
+    },
+    {
+      "word": "हमें",
+      "ndoc": 21218,
+      "nentry": 60492
+    },
+    {
+      "word": "हमारे",
+      "ndoc": 20701,
+      "nentry": 59144
+    },
+    {
+      "word": "गया",
+      "ndoc": 19837,
+      "nentry": 58722
+    },
+    {
+      "word": "जाए",
+      "ndoc": 19769,
+      "nentry": 58618
+    },
+    {
+      "word": "ऐसा",
+      "ndoc": 19552,
+      "nentry": 54306
+    },
+    {
+      "word": "लेकिन",
+      "ndoc": 18064,
+      "nentry": 44936
+    },
+    {
+      "word": "महाराज",
+      "ndoc": 17931,
+      "nentry": 72026
+    },
+    {
+      "word": "करो",
+      "ndoc": 17472,
+      "nentry": 60298
+    },
+    {
+      "word": "मैं",
+      "ndoc": 17435,
+      "nentry": 57227
+    },
+    {
+      "word": "जाएगा",
+      "ndoc": 17427,
+      "nentry": 49833
+    },
+    {
+      "word": "जाता",
+      "ndoc": 17031,
+      "nentry": 47923
+    },
+    {
+      "word": "क्योंकि",
+      "ndoc": 16649,
+      "nentry": 39202
+    },
+    {
+      "word": "कुछ",
+      "ndoc": 16340,
+      "nentry": 46333
+    },
+    {
+      "word": "जप",
+      "ndoc": 16324,
+      "nentry": 55158
+    },
+    {
+      "word": "मन",
+      "ndoc": 16175,
+      "nentry": 59568
+    },
+    {
+      "word": "किसी",
+      "ndoc": 16037,
+      "nentry": 46044
+    },
+    {
+      "word": "भजन",
+      "ndoc": 15807,
+      "nentry": 56128
+    },
+    {
+      "word": "चाहिए",
+      "ndoc": 15787,
+      "nentry": 51188
+    },
+    {
+      "word": "हमारा",
+      "ndoc": 15528,
+      "nentry": 42865
+    },
+    {
+      "word": "आपको",
+      "ndoc": 15394,
+      "nentry": 43506
+    },
+    {
+      "word": "करना",
+      "ndoc": 15380,
+      "nentry": 44989
+    },
+    {
+      "word": "दे",
+      "ndoc": 14866,
+      "nentry": 42743
+    },
+    {
+      "word": "करने",
+      "ndoc": 14781,
+      "nentry": 37270
+    },
+    {
+      "word": "गए",
+      "ndoc": 14736,
+      "nentry": 41958
+    },
+    {
+      "word": "ने",
+      "ndoc": 14636,
+      "nentry": 39922
+    },
+    {
+      "word": "वह",
+      "ndoc": 14543,
+      "nentry": 40909
+    },
+    {
+      "word": "हुए",
+      "ndoc": 14233,
+      "nentry": 37756
+    },
+    {
+      "word": "हमारी",
+      "ndoc": 14095,
+      "nentry": 36807
+    },
+    {
+      "word": "करके",
+      "ndoc": 13937,
+      "nentry": 34195
+    },
+    {
+      "word": "भगवत",
+      "ndoc": 13901,
+      "nentry": 41714
+    },
+    {
+      "word": "हुआ",
+      "ndoc": 13321,
+      "nentry": 35219
+    },
+    {
+      "word": "जीवन",
+      "ndoc": 13265,
+      "nentry": 37933
+    },
+    {
+      "word": "या",
+      "ndoc": 13205,
+      "nentry": 36668
+    },
+    {
+      "word": "किया",
+      "ndoc": 13092,
+      "nentry": 34842
+    },
+    {
+      "word": "होगा",
+      "ndoc": 13090,
+      "nentry": 36548
+    },
+    {
+      "word": "करें",
+      "ndoc": 12960,
+      "nentry": 38269
+    },
+    {
+      "word": "श्री",
+      "ndoc": 12947,
+      "nentry": 43713
+    },
+    {
+      "word": "दो",
+      "ndoc": 12841,
+      "nentry": 35472
+    },
+    {
+      "word": "आपके",
+      "ndoc": 12831,
+      "nentry": 32874
+    },
+    {
+      "word": "आ",
+      "ndoc": 12829,
+      "nentry": 34963
+    },
+    {
+      "word": "देखो",
+      "ndoc": 12779,
+      "nentry": 32052
+    },
+    {
+      "word": "इस",
+      "ndoc": 12776,
+      "nentry": 31364
+    },
+    {
+      "word": "समय",
+      "ndoc": 12612,
+      "nentry": 36798
+    },
+    {
+      "word": "होती",
+      "ndoc": 12595,
+      "nentry": 34408
+    },
+    {
+      "word": "तब",
+      "ndoc": 12458,
+      "nentry": 31318
+    },
+    {
+      "word": "वही",
+      "ndoc": 12301,
+      "nentry": 38130
+    },
+    {
+      "word": "शरीर",
+      "ndoc": 12122,
+      "nentry": 40317
+    },
+    {
+      "word": "दिया",
+      "ndoc": 12121,
+      "nentry": 33566
+    },
+    {
+      "word": "इसलिए",
+      "ndoc": 12105,
+      "nentry": 27794
+    },
+    {
+      "word": "कृपा",
+      "ndoc": 12094,
+      "nentry": 42132
+    },
+    {
+      "word": "प्रभु",
+      "ndoc": 11795,
+      "nentry": 36940
+    },
+    {
+      "word": "सकता",
+      "ndoc": 11613,
+      "nentry": 32255
+    },
+    {
+      "word": "भाव",
+      "ndoc": 11579,
+      "nentry": 38451
+    },
+    {
+      "word": "था",
+      "ndoc": 11508,
+      "nentry": 34284
+    },
+    {
+      "word": "राधा",
+      "ndoc": 11187,
+      "nentry": 56882
+    },
+    {
+      "word": "ले",
+      "ndoc": 11182,
+      "nentry": 30909
+    },
+    {
+      "word": "समझ",
+      "ndoc": 11151,
+      "nentry": 27966
+    },
+    {
+      "word": "अभी",
+      "ndoc": 11038,
+      "nentry": 30561
+    },
+    {
+      "word": "सकते",
+      "ndoc": 11036,
+      "nentry": 33268
+    },
+    {
+      "word": "लो",
+      "ndoc": 11008,
+      "nentry": 30070
+    },
+    {
+      "word": "मतलब",
+      "ndoc": 10904,
+      "nentry": 28011
+    },
+    {
+      "word": "कैसे",
+      "ndoc": 10858,
+      "nentry": 28294
+    },
+    {
+      "word": "प्राप्त",
+      "ndoc": 10788,
+      "nentry": 28961
+    },
+    {
+      "word": "कभी",
+      "ndoc": 10738,
+      "nentry": 35617
+    },
+    {
+      "word": "हूं",
+      "ndoc": 10663,
+      "nentry": 36708
+    },
+    {
+      "word": "अंदर",
+      "ndoc": 10565,
+      "nentry": 30241
+    },
+    {
+      "word": "लगता",
+      "ndoc": 10265,
+      "nentry": 26827
+    },
+    {
+      "word": "तक",
+      "ndoc": 10254,
+      "nentry": 31740
+    },
+    {
+      "word": "उसको",
+      "ndoc": 10220,
+      "nentry": 25986
+    },
+    {
+      "word": "कह",
+      "ndoc": 10164,
+      "nentry": 26569
+    },
+    {
+      "word": "कहा",
+      "ndoc": 10126,
+      "nentry": 29238
+    },
+    {
+      "word": "तुम",
+      "ndoc": 9979,
+      "nentry": 29496
+    },
+    {
+      "word": "गुरु",
+      "ndoc": 9834,
+      "nentry": 41250
+    },
+    {
+      "word": "थे",
+      "ndoc": 9374,
+      "nentry": 29442
+    },
+    {
+      "word": "गई",
+      "ndoc": 9324,
+      "nentry": 24092
+    },
+    {
+      "word": "कहते",
+      "ndoc": 9257,
+      "nentry": 24141
+    },
+    {
+      "word": "यही",
+      "ndoc": 9218,
+      "nentry": 24402
+    },
+    {
+      "word": "जा",
+      "ndoc": 9191,
+      "nentry": 24573
+    },
+    {
+      "word": "रही",
+      "ndoc": 9190,
+      "nentry": 24194
+    },
+    {
+      "word": "हृदय",
+      "ndoc": 9167,
+      "nentry": 24867
+    },
+    {
+      "word": "करता",
+      "ndoc": 9090,
+      "nentry": 24360
+    },
+    {
+      "word": "आपका",
+      "ndoc": 8932,
+      "nentry": 23693
+    },
+    {
+      "word": "उसका",
+      "ndoc": 8918,
+      "nentry": 22572
+    },
+    {
+      "word": "हां",
+      "ndoc": 8888,
+      "nentry": 24093
+    },
+    {
+      "word": "उस",
+      "ndoc": 8878,
+      "nentry": 22589
+    },
+    {
+      "word": "लोग",
+      "ndoc": 8847,
+      "nentry": 23101
+    },
+    {
+      "word": "सुख",
+      "ndoc": 8824,
+      "nentry": 29606
+    },
+    {
+      "word": "सेवा",
+      "ndoc": 8802,
+      "nentry": 32240
+    },
+    {
+      "word": "बस",
+      "ndoc": 8691,
+      "nentry": 21501
+    },
+    {
+      "word": "पहले",
+      "ndoc": 8565,
+      "nentry": 22317
+    },
+    {
+      "word": "केवल",
+      "ndoc": 8509,
+      "nentry": 21070
+    },
+    {
+      "word": "आज",
+      "ndoc": 8506,
+      "nentry": 22967
+    },
+    {
+      "word": "प्राप्ति",
+      "ndoc": 8421,
+      "nentry": 24578
+    },
+    {
+      "word": "उसे",
+      "ndoc": 8374,
+      "nentry": 20664
+    },
+    {
+      "word": "मुझे",
+      "ndoc": 8263,
+      "nentry": 21920
+    },
+    {
+      "word": "कर्म",
+      "ndoc": 8125,
+      "nentry": 31906
+    },
+    {
+      "word": "बार",
+      "ndoc": 8105,
+      "nentry": 29044
+    },
+    {
+      "word": "काम",
+      "ndoc": 8102,
+      "nentry": 23794
+    },
+    {
+      "word": "चल",
+      "ndoc": 8016,
+      "nentry": 21716
+    },
+    {
+      "word": "मेरे",
+      "ndoc": 8004,
+      "nentry": 22562
+    },
+    {
+      "word": "बन",
+      "ndoc": 7998,
+      "nentry": 21324
+    },
+    {
+      "word": "अपनी",
+      "ndoc": 7962,
+      "nentry": 19963
+    },
+    {
+      "word": "हमको",
+      "ndoc": 7938,
+      "nentry": 20301
+    },
+    {
+      "word": "जाएगी",
+      "ndoc": 7859,
+      "nentry": 19868
+    },
+    {
+      "word": "उसके",
+      "ndoc": 7855,
+      "nentry": 19256
+    },
+    {
+      "word": "रूप",
+      "ndoc": 7761,
+      "nentry": 24127
+    },
+    {
+      "word": "आचरण",
+      "ndoc": 7756,
+      "nentry": 22230
+    },
+    {
+      "word": "हर",
+      "ndoc": 7675,
+      "nentry": 20600
+    },
+    {
+      "word": "होने",
+      "ndoc": 7645,
+      "nentry": 18734
+    },
+    {
+      "word": "मार्ग",
+      "ndoc": 7614,
+      "nentry": 22641
+    },
+    {
+      "word": "देख",
+      "ndoc": 7532,
+      "nentry": 20094
+    },
+    {
+      "word": "थोड़ी",
+      "ndoc": 7512,
+      "nentry": 18798
+    },
+    {
+      "word": "स्वरूप",
+      "ndoc": 7494,
+      "nentry": 22203
+    },
+    {
+      "word": "धर्म",
+      "ndoc": 7465,
+      "nentry": 25917
+    },
+    {
+      "word": "चिंतन",
+      "ndoc": 7458,
+      "nentry": 26013
+    },
+    {
+      "word": "मान",
+      "ndoc": 7456,
+      "nentry": 20448
+    },
+    {
+      "word": "उनको",
+      "ndoc": 7401,
+      "nentry": 19227
+    },
+    {
+      "word": "ज्ञान",
+      "ndoc": 7396,
+      "nentry": 23070
+    },
+    {
+      "word": "संत",
+      "ndoc": 7385,
+      "nentry": 22375
+    },
+    {
+      "word": "राधे",
+      "ndoc": 7345,
+      "nentry": 38776
+    },
+    {
+      "word": "अच्छा",
+      "ndoc": 7290,
+      "nentry": 19549
+    },
+    {
+      "word": "होते",
+      "ndoc": 7277,
+      "nentry": 19377
+    },
+    {
+      "word": "जहां",
+      "ndoc": 7178,
+      "nentry": 19823
+    },
+    {
+      "word": "चाहे",
+      "ndoc": 7140,
+      "nentry": 23427
+    },
+    {
+      "word": "बड़ा",
+      "ndoc": 7078,
+      "nentry": 17836
+    },
+    {
+      "word": "बुद्धि",
+      "ndoc": 7060,
+      "nentry": 22544
+    },
+    {
+      "word": "दिन",
+      "ndoc": 7033,
+      "nentry": 19766
+    },
+    {
+      "word": "उनके",
+      "ndoc": 6991,
+      "nentry": 17551
+    },
+    {
+      "word": "ऐसी",
+      "ndoc": 6945,
+      "nentry": 16973
+    },
+    {
+      "word": "जाते",
+      "ndoc": 6934,
+      "nentry": 17813
+    },
+    {
+      "word": "व",
+      "ndoc": 6925,
+      "nentry": 18005
+    },
+    {
+      "word": "ठीक",
+      "ndoc": 6917,
+      "nentry": 18532
+    },
+    {
+      "word": "उसमें",
+      "ndoc": 6786,
+      "nentry": 16479
+    },
+    {
+      "word": "आपकी",
+      "ndoc": 6759,
+      "nentry": 16891
+    },
+    {
+      "word": "चरणों",
+      "ndoc": 6725,
+      "nentry": 15500
+    },
+    {
+      "word": "भक्ति",
+      "ndoc": 6724,
+      "nentry": 21970
+    },
+    {
+      "word": "यहां",
+      "ndoc": 6658,
+      "nentry": 19335
+    },
+    {
+      "word": "प्रेम",
+      "ndoc": 6655,
+      "nentry": 25452
+    },
+    {
+      "word": "भोग",
+      "ndoc": 6606,
+      "nentry": 19246
+    },
+    {
+      "word": "क्यों",
+      "ndoc": 6595,
+      "nentry": 17027
+    },
+    {
+      "word": "अपना",
+      "ndoc": 6571,
+      "nentry": 16387
+    },
+    {
+      "word": "संसार",
+      "ndoc": 6539,
+      "nentry": 17477
+    },
+    {
+      "word": "पाप",
+      "ndoc": 6503,
+      "nentry": 21950
+    },
+    {
+      "word": "दुख",
+      "ndoc": 6487,
+      "nentry": 20589
+    },
+    {
+      "word": "इतना",
+      "ndoc": 6480,
+      "nentry": 15894
+    },
+    {
+      "word": "होना",
+      "ndoc": 6430,
+      "nentry": 16956
+    },
+    {
+      "word": "न",
+      "ndoc": 6408,
+      "nentry": 16129
+    },
+    {
+      "word": "राम",
+      "ndoc": 6405,
+      "nentry": 23298
+    },
+    {
+      "word": "देते",
+      "ndoc": 6393,
+      "nentry": 16609
+    },
+    {
+      "word": "लगा",
+      "ndoc": 6369,
+      "nentry": 16099
+    },
+    {
+      "word": "जाती",
+      "ndoc": 6368,
+      "nentry": 15864
+    },
+    {
+      "word": "द्वारा",
+      "ndoc": 6281,
+      "nentry": 16204
+    },
+    {
+      "word": "कहीं",
+      "ndoc": 6270,
+      "nentry": 18678
+    },
+    {
+      "word": "बड़े",
+      "ndoc": 6234,
+      "nentry": 21622
+    },
+    {
+      "word": "उनका",
+      "ndoc": 6211,
+      "nentry": 15104
+    },
+    {
+      "word": "जाएंगे",
+      "ndoc": 6185,
+      "nentry": 15759
+    },
+    {
+      "word": "नष्ट",
+      "ndoc": 6121,
+      "nentry": 17145
+    },
+    {
+      "word": "हुई",
+      "ndoc": 6118,
+      "nentry": 14760
+    },
+    {
+      "word": "मत",
+      "ndoc": 6097,
+      "nentry": 17061
+    },
+    {
+      "word": "बाद",
+      "ndoc": 6095,
+      "nentry": 15068
+    },
+    {
+      "word": "गुरुदेव",
+      "ndoc": 6077,
+      "nentry": 20367
+    },
+    {
+      "word": "बोले",
+      "ndoc": 6048,
+      "nentry": 19188
+    },
+    {
+      "word": "उसी",
+      "ndoc": 6039,
+      "nentry": 15129
+    },
+    {
+      "word": "पास",
+      "ndoc": 5990,
+      "nentry": 15350
+    },
+    {
+      "word": "आगे",
+      "ndoc": 5986,
+      "nentry": 14848
+    },
+    {
+      "word": "आनंद",
+      "ndoc": 5980,
+      "nentry": 19337
+    },
+    {
+      "word": "वाला",
+      "ndoc": 5965,
+      "nentry": 15463
+    },
+    {
+      "word": "मिल",
+      "ndoc": 5901,
+      "nentry": 15804
+    },
+    {
+      "word": "मेरा",
+      "ndoc": 5860,
+      "nentry": 15399
+    },
+    {
+      "word": "उनकी",
+      "ndoc": 5807,
+      "nentry": 14336
+    },
+    {
+      "word": "साथ",
+      "ndoc": 5772,
+      "nentry": 15967
+    },
+    {
+      "word": "वाले",
+      "ndoc": 5744,
+      "nentry": 14509
+    },
+    {
+      "word": "लिया",
+      "ndoc": 5738,
+      "nentry": 14824
+    },
+    {
+      "word": "होगी",
+      "ndoc": 5722,
+      "nentry": 14551
+    },
+    {
+      "word": "तुम्हें",
+      "ndoc": 5715,
+      "nentry": 14722
+    },
+    {
+      "word": "इसमें",
+      "ndoc": 5666,
+      "nentry": 14028
+    },
+    {
+      "word": "यदि",
+      "ndoc": 5659,
+      "nentry": 12777
+    },
+    {
+      "word": "करेंगे",
+      "ndoc": 5645,
+      "nentry": 15308
+    },
+    {
+      "word": "सत्संग",
+      "ndoc": 5526,
+      "nentry": 15504
+    },
+    {
+      "word": "प्रश्न",
+      "ndoc": 5515,
+      "nentry": 14201
+    },
+    {
+      "word": "कौन",
+      "ndoc": 5452,
+      "nentry": 14559
+    },
+    {
+      "word": "माया",
+      "ndoc": 5449,
+      "nentry": 17638
+    },
+    {
+      "word": "पता",
+      "ndoc": 5440,
+      "nentry": 14309
+    },
+    {
+      "word": "आए",
+      "ndoc": 5428,
+      "nentry": 13923
+    },
+    {
+      "word": "जन्म",
+      "ndoc": 5353,
+      "nentry": 16450
+    },
+    {
+      "word": "वहां",
+      "ndoc": 5339,
+      "nentry": 14921
+    },
+    {
+      "word": "प्रणाम",
+      "ndoc": 5278,
+      "nentry": 12226
+    },
+    {
+      "word": "जाना",
+      "ndoc": 5245,
+      "nentry": 14414
+    },
+    {
+      "word": "इसी",
+      "ndoc": 5243,
+      "nentry": 12976
+    },
+    {
+      "word": "बिल्कुल",
+      "ndoc": 5240,
+      "nentry": 14390
+    },
+    {
+      "word": "स्थिति",
+      "ndoc": 5215,
+      "nentry": 14668
+    },
+    {
+      "word": "परम",
+      "ndoc": 5187,
+      "nentry": 12915
+    },
+    {
+      "word": "बिना",
+      "ndoc": 5168,
+      "nentry": 13810
+    },
+    {
+      "word": "गलत",
+      "ndoc": 5162,
+      "nentry": 15989
+    },
+    {
+      "word": "बड़ी",
+      "ndoc": 5147,
+      "nentry": 13396
+    },
+    {
+      "word": "बना",
+      "ndoc": 5145,
+      "nentry": 13309
+    },
+    {
+      "word": "लगे",
+      "ndoc": 5123,
+      "nentry": 13509
+    },
+    {
+      "word": "पवित्र",
+      "ndoc": 5101,
+      "nentry": 15766
+    },
+    {
+      "word": "पूरा",
+      "ndoc": 5037,
+      "nentry": 13180
+    },
+    {
+      "word": "पिता",
+      "ndoc": 5007,
+      "nentry": 15478
+    },
+    {
+      "word": "आपने",
+      "ndoc": 4996,
+      "nentry": 12073
+    },
+    {
+      "word": "दोनों",
+      "ndoc": 4982,
+      "nentry": 13112
+    },
+    {
+      "word": "हरि",
+      "ndoc": 4874,
+      "nentry": 14578
+    },
+    {
+      "word": "दर्शन",
+      "ndoc": 4869,
+      "nentry": 14499
+    },
+    {
+      "word": "कृष्ण",
+      "ndoc": 4831,
+      "nentry": 16324
+    },
+    {
+      "word": "अनुभव",
+      "ndoc": 4828,
+      "nentry": 13558
+    },
+    {
+      "word": "पा",
+      "ndoc": 4809,
+      "nentry": 11839
+    },
+    {
+      "word": "भाई",
+      "ndoc": 4806,
+      "nentry": 11990
+    },
+    {
+      "word": "चले",
+      "ndoc": 4780,
+      "nentry": 11555
+    },
+    {
+      "word": "थी",
+      "ndoc": 4763,
+      "nentry": 12533
+    },
+    {
+      "word": "हमने",
+      "ndoc": 4756,
+      "nentry": 11530
+    },
+    {
+      "word": "उसकी",
+      "ndoc": 4721,
+      "nentry": 11448
+    },
+    {
+      "word": "घर",
+      "ndoc": 4676,
+      "nentry": 13253
+    },
+    {
+      "word": "माता",
+      "ndoc": 4638,
+      "nentry": 14043
+    },
+    {
+      "word": "मिला",
+      "ndoc": 4636,
+      "nentry": 12198
+    },
+    {
+      "word": "तरफ",
+      "ndoc": 4628,
+      "nentry": 12321
+    },
+    {
+      "word": "य",
+      "ndoc": 4622,
+      "nentry": 11841
+    },
+    {
+      "word": "खूब",
+      "ndoc": 4600,
+      "nentry": 11246
+    },
+    {
+      "word": "प्यार",
+      "ndoc": 4514,
+      "nentry": 17707
+    },
+    {
+      "word": "आता",
+      "ndoc": 4504,
+      "nentry": 11387
+    },
+    {
+      "word": "पड़ेगा",
+      "ndoc": 4472,
+      "nentry": 11846
+    },
+    {
+      "word": "देखा",
+      "ndoc": 4465,
+      "nentry": 11554
+    },
+    {
+      "word": "होकर",
+      "ndoc": 4457,
+      "nentry": 10126
+    },
+    {
+      "word": "चला",
+      "ndoc": 4419,
+      "nentry": 10676
+    },
+    {
+      "word": "तुम्हारे",
+      "ndoc": 4396,
+      "nentry": 10877
+    },
+    {
+      "word": "परिवार",
+      "ndoc": 4385,
+      "nentry": 11739
+    },
+    {
+      "word": "बातें",
+      "ndoc": 4371,
+      "nentry": 10906
+    },
+    {
+      "word": "रहता",
+      "ndoc": 4365,
+      "nentry": 11180
+    },
+    {
+      "word": "थोड़ा",
+      "ndoc": 4341,
+      "nentry": 10963
+    },
+    {
+      "word": "अलग",
+      "ndoc": 4318,
+      "nentry": 16462
+    },
+    {
+      "word": "इसका",
+      "ndoc": 4300,
+      "nentry": 10157
+    },
+    {
+      "word": "देंगे",
+      "ndoc": 4264,
+      "nentry": 11029
+    },
+    {
+      "word": "सामने",
+      "ndoc": 4263,
+      "nentry": 10279
+    },
+    {
+      "word": "ऊपर",
+      "ndoc": 4231,
+      "nentry": 10749
+    },
+    {
+      "word": "रह",
+      "ndoc": 4211,
+      "nentry": 10722
+    },
+    {
+      "word": "जाओ",
+      "ndoc": 4210,
+      "nentry": 11155
+    },
+    {
+      "word": "मंगल",
+      "ndoc": 4206,
+      "nentry": 11985
+    },
+    {
+      "word": "सबसे",
+      "ndoc": 4187,
+      "nentry": 10455
+    },
+    {
+      "word": "लग",
+      "ndoc": 4143,
+      "nentry": 10755
+    },
+    {
+      "word": "तभी",
+      "ndoc": 4138,
+      "nentry": 9559
+    },
+    {
+      "word": "जितना",
+      "ndoc": 4105,
+      "nentry": 10234
+    },
+    {
+      "word": "आया",
+      "ndoc": 4090,
+      "nentry": 10344
+    },
+    {
+      "word": "वैसे",
+      "ndoc": 4077,
+      "nentry": 10203
+    },
+    {
+      "word": "कोटि",
+      "ndoc": 4052,
+      "nentry": 15055
+    },
+    {
+      "word": "देगा",
+      "ndoc": 4036,
+      "nentry": 11038
+    },
+    {
+      "word": "ध्यान",
+      "ndoc": 4030,
+      "nentry": 11152
+    },
+    {
+      "word": "विषय",
+      "ndoc": 4022,
+      "nentry": 10884
+    },
+    {
+      "word": "बच्चा",
+      "ndoc": 4002,
+      "nentry": 10281
+    },
+    {
+      "word": "जीव",
+      "ndoc": 3965,
+      "nentry": 10338
+    },
+    {
+      "word": "परमात्मा",
+      "ndoc": 3960,
+      "nentry": 11984
+    },
+    {
+      "word": "इसके",
+      "ndoc": 3950,
+      "nentry": 9097
+    },
+    {
+      "word": "अच्छे",
+      "ndoc": 3938,
+      "nentry": 10704
+    },
+    {
+      "word": "ब्रह्म",
+      "ndoc": 3919,
+      "nentry": 12482
+    },
+    {
+      "word": "कहां",
+      "ndoc": 3874,
+      "nentry": 10976
+    },
+    {
+      "word": "भक्त",
+      "ndoc": 3870,
+      "nentry": 10815
+    },
+    {
+      "word": "जाओगे",
+      "ndoc": 3845,
+      "nentry": 10236
+    },
+    {
+      "word": "हरिवंश",
+      "ndoc": 3833,
+      "nentry": 11627
+    },
+    {
+      "word": "विचार",
+      "ndoc": 3831,
+      "nentry": 10573
+    },
+    {
+      "word": "रहते",
+      "ndoc": 3829,
+      "nentry": 9689
+    },
+    {
+      "word": "बैठे",
+      "ndoc": 3812,
+      "nentry": 9967
+    },
+    {
+      "word": "कार्य",
+      "ndoc": 3779,
+      "nentry": 11401
+    },
+    {
+      "word": "मां",
+      "ndoc": 3776,
+      "nentry": 12654
+    },
+    {
+      "word": "देता",
+      "ndoc": 3744,
+      "nentry": 9039
+    },
+    {
+      "word": "दी",
+      "ndoc": 3736,
+      "nentry": 8983
+    },
+    {
+      "word": "कारण",
+      "ndoc": 3724,
+      "nentry": 9622
+    },
+    {
+      "word": "देना",
+      "ndoc": 3690,
+      "nentry": 9581
+    },
+    {
+      "word": "जान",
+      "ndoc": 3670,
+      "nentry": 9370
+    },
+    {
+      "word": "सही",
+      "ndoc": 3664,
+      "nentry": 10033
+    },
+    {
+      "word": "लगेगा",
+      "ndoc": 3621,
+      "nentry": 9081
+    },
+    {
+      "word": "किए",
+      "ndoc": 3617,
+      "nentry": 8818
+    },
+    {
+      "word": "फल",
+      "ndoc": 3616,
+      "nentry": 10460
+    },
+    {
+      "word": "पद",
+      "ndoc": 3611,
+      "nentry": 10040
+    },
+    {
+      "word": "बच्चे",
+      "ndoc": 3587,
+      "nentry": 9836
+    },
+    {
+      "word": "मेरी",
+      "ndoc": 3586,
+      "nentry": 9025
+    },
+    {
+      "word": "संतों",
+      "ndoc": 3568,
+      "nentry": 9484
+    },
+    {
+      "word": "इसीलिए",
+      "ndoc": 3560,
+      "nentry": 8249
+    },
+    {
+      "word": "इससे",
+      "ndoc": 3552,
+      "nentry": 8428
+    },
+    {
+      "word": "पुरुष",
+      "ndoc": 3551,
+      "nentry": 9156
+    },
+    {
+      "word": "जिस",
+      "ndoc": 3545,
+      "nentry": 8435
+    },
+    {
+      "word": "करे",
+      "ndoc": 3544,
+      "nentry": 9117
+    },
+    {
+      "word": "रहो",
+      "ndoc": 3543,
+      "nentry": 9502
+    },
+    {
+      "word": "भागवत",
+      "ndoc": 3533,
+      "nentry": 9615
+    },
+    {
+      "word": "लोगों",
+      "ndoc": 3530,
+      "nentry": 8636
+    },
+    {
+      "word": "निरंतर",
+      "ndoc": 3519,
+      "nentry": 8927
+    },
+    {
+      "word": "मिले",
+      "ndoc": 3510,
+      "nentry": 9502
+    },
+    {
+      "word": "त्याग",
+      "ndoc": 3508,
+      "nentry": 9492
+    },
+    {
+      "word": "तरह",
+      "ndoc": 3505,
+      "nentry": 8477
+    },
+    {
+      "word": "शास्त्र",
+      "ndoc": 3500,
+      "nentry": 9322
+    },
+    {
+      "word": "वृंदावन",
+      "ndoc": 3496,
+      "nentry": 11615
+    },
+    {
+      "word": "तुम्हारा",
+      "ndoc": 3484,
+      "nentry": 8688
+    },
+    {
+      "word": "समाज",
+      "ndoc": 3484,
+      "nentry": 9981
+    },
+    {
+      "word": "चाहते",
+      "ndoc": 3457,
+      "nentry": 9010
+    },
+    {
+      "word": "दिखाई",
+      "ndoc": 3438,
+      "nentry": 9585
+    },
+    {
+      "word": "भावना",
+      "ndoc": 3419,
+      "nentry": 9392
+    },
+    {
+      "word": "मंत्र",
+      "ndoc": 3418,
+      "nentry": 11322
+    },
+    {
+      "word": "जाने",
+      "ndoc": 3417,
+      "nentry": 8090
+    },
+    {
+      "word": "बल",
+      "ndoc": 3405,
+      "nentry": 11241
+    },
+    {
+      "word": "धन",
+      "ndoc": 3398,
+      "nentry": 10110
+    },
+    {
+      "word": "प्रार्थना",
+      "ndoc": 3398,
+      "nentry": 8430
+    },
+    {
+      "word": "उससे",
+      "ndoc": 3396,
+      "nentry": 8066
+    },
+    {
+      "word": "उन्होंने",
+      "ndoc": 3395,
+      "nentry": 8673
+    },
+    {
+      "word": "भोजन",
+      "ndoc": 3352,
+      "nentry": 9847
+    },
+    {
+      "word": "लेकर",
+      "ndoc": 3341,
+      "nentry": 7985
+    },
+    {
+      "word": "हाथ",
+      "ndoc": 3340,
+      "nentry": 8735
+    },
+    {
+      "word": "करोगे",
+      "ndoc": 3331,
+      "nentry": 8577
+    },
+    {
+      "word": "प्रभाव",
+      "ndoc": 3324,
+      "nentry": 8969
+    },
+    {
+      "word": "आएगा",
+      "ndoc": 3273,
+      "nentry": 8476
+    },
+    {
+      "word": "ज्यादा",
+      "ndoc": 3272,
+      "nentry": 8608
+    },
+    {
+      "word": "बाहर",
+      "ndoc": 3271,
+      "nentry": 8501
+    },
+    {
+      "word": "समर्पित",
+      "ndoc": 3264,
+      "nentry": 8874
+    },
+    {
+      "word": "सा",
+      "ndoc": 3262,
+      "nentry": 8011
+    },
+    {
+      "word": "लेना",
+      "ndoc": 3258,
+      "nentry": 8150
+    },
+    {
+      "word": "छोड़",
+      "ndoc": 3252,
+      "nentry": 8942
+    },
+    {
+      "word": "कई",
+      "ndoc": 3231,
+      "nentry": 8191
+    },
+    {
+      "word": "कम",
+      "ndoc": 3223,
+      "nentry": 9445
+    },
+    {
+      "word": "मिलेगा",
+      "ndoc": 3221,
+      "nentry": 8703
+    },
+    {
+      "word": "चार",
+      "ndoc": 3196,
+      "nentry": 8384
+    },
+    {
+      "word": "जगह",
+      "ndoc": 3184,
+      "nentry": 8208
+    },
+    {
+      "word": "मनुष्य",
+      "ndoc": 3131,
+      "nentry": 8230
+    },
+    {
+      "word": "बोल",
+      "ndoc": 3111,
+      "nentry": 8624
+    },
+    {
+      "word": "इतनी",
+      "ndoc": 3102,
+      "nentry": 7202
+    },
+    {
+      "word": "पति",
+      "ndoc": 3087,
+      "nentry": 9344
+    },
+    {
+      "word": "इन",
+      "ndoc": 3074,
+      "nentry": 6991
+    },
+    {
+      "word": "जैसा",
+      "ndoc": 3071,
+      "nentry": 7608
+    },
+    {
+      "word": "लीला",
+      "ndoc": 3067,
+      "nentry": 8877
+    },
+    {
+      "word": "स्वयं",
+      "ndoc": 3061,
+      "nentry": 7775
+    },
+    {
+      "word": "लेते",
+      "ndoc": 3060,
+      "nentry": 7602
+    },
+    {
+      "word": "इसको",
+      "ndoc": 3034,
+      "nentry": 7271
+    },
+    {
+      "word": "पुत्र",
+      "ndoc": 3031,
+      "nentry": 8397
+    },
+    {
+      "word": "व्यवहार",
+      "ndoc": 3004,
+      "nentry": 8705
+    },
+    {
+      "word": "तुम्हारी",
+      "ndoc": 2998,
+      "nentry": 7183
+    },
+    {
+      "word": "अध्यात्म",
+      "ndoc": 2987,
+      "nentry": 9306
+    },
+    {
+      "word": "आपसे",
+      "ndoc": 2986,
+      "nentry": 7378
+    },
+    {
+      "word": "अनुसार",
+      "ndoc": 2976,
+      "nentry": 7450
+    },
+    {
+      "word": "सबको",
+      "ndoc": 2962,
+      "nentry": 7264
+    },
+    {
+      "word": "वर्ष",
+      "ndoc": 2950,
+      "nentry": 8995
+    },
+    {
+      "word": "रहेगा",
+      "ndoc": 2937,
+      "nentry": 7257
+    },
+    {
+      "word": "साधना",
+      "ndoc": 2922,
+      "nentry": 7805
+    },
+    {
+      "word": "पत्नी",
+      "ndoc": 2910,
+      "nentry": 8427
+    },
+    {
+      "word": "दूसरे",
+      "ndoc": 2881,
+      "nentry": 7306
+    },
+    {
+      "word": "देने",
+      "ndoc": 2881,
+      "nentry": 6653
+    },
+    {
+      "word": "संग",
+      "ndoc": 2877,
+      "nentry": 8535
+    },
+    {
+      "word": "अरे",
+      "ndoc": 2870,
+      "nentry": 6517
+    },
+    {
+      "word": "जन",
+      "ndoc": 2863,
+      "nentry": 7285
+    },
+    {
+      "word": "जिससे",
+      "ndoc": 2858,
+      "nentry": 6543
+    },
+    {
+      "word": "करेगा",
+      "ndoc": 2840,
+      "nentry": 7419
+    },
+    {
+      "word": "मिलता",
+      "ndoc": 2839,
+      "nentry": 7310
+    },
+    {
+      "word": "महात्मा",
+      "ndoc": 2829,
+      "nentry": 7442
+    },
+    {
+      "word": "महापुरुष",
+      "ndoc": 2819,
+      "nentry": 6896
+    },
+    {
+      "word": "दृष्टि",
+      "ndoc": 2805,
+      "nentry": 8205
+    },
+    {
+      "word": "विराजमान",
+      "ndoc": 2801,
+      "nentry": 7460
+    },
+    {
+      "word": "लाभ",
+      "ndoc": 2800,
+      "nentry": 7639
+    },
+    {
+      "word": "दिए",
+      "ndoc": 2791,
+      "nentry": 6661
+    },
+    {
+      "word": "शुरू",
+      "ndoc": 2781,
+      "nentry": 6767
+    },
+    {
+      "word": "चलो",
+      "ndoc": 2780,
+      "nentry": 7176
+    },
+    {
+      "word": "अहंकार",
+      "ndoc": 2771,
+      "nentry": 9925
+    },
+    {
+      "word": "इतने",
+      "ndoc": 2767,
+      "nentry": 6951
+    },
+    {
+      "word": "सकती",
+      "ndoc": 2764,
+      "nentry": 6910
+    },
+    {
+      "word": "प्रकट",
+      "ndoc": 2759,
+      "nentry": 7354
+    },
+    {
+      "word": "हमसे",
+      "ndoc": 2752,
+      "nentry": 6657
+    },
+    {
+      "word": "चरण",
+      "ndoc": 2747,
+      "nentry": 7259
+    },
+    {
+      "word": "माता-पिता",
+      "ndoc": 2745,
+      "nentry": 8469
+    },
+    {
+      "word": "कितना",
+      "ndoc": 2740,
+      "nentry": 7053
+    },
+    {
+      "word": "सत्य",
+      "ndoc": 2738,
+      "nentry": 9004
+    },
+    {
+      "word": "जरूरत",
+      "ndoc": 2731,
+      "nentry": 7375
+    },
+    {
+      "word": "वाणी",
+      "ndoc": 2729,
+      "nentry": 7938
+    },
+    {
+      "word": "कठिन",
+      "ndoc": 2723,
+      "nentry": 8080
+    },
+    {
+      "word": "देखना",
+      "ndoc": 2717,
+      "nentry": 6627
+    },
+    {
+      "word": "पालन",
+      "ndoc": 2717,
+      "nentry": 7124
+    },
+    {
+      "word": "धाम",
+      "ndoc": 2713,
+      "nentry": 7279
+    },
+    {
+      "word": "मुक्त",
+      "ndoc": 2712,
+      "nentry": 7282
+    },
+    {
+      "word": "यार",
+      "ndoc": 2703,
+      "nentry": 6494
+    },
+    {
+      "word": "पे",
+      "ndoc": 2698,
+      "nentry": 6044
+    },
+    {
+      "word": "बाबा",
+      "ndoc": 2693,
+      "nentry": 8461
+    },
+    {
+      "word": "आदमी",
+      "ndoc": 2692,
+      "nentry": 7154
+    },
+    {
+      "word": "कर्तव्य",
+      "ndoc": 2688,
+      "nentry": 9011
+    },
+    {
+      "word": "कष्ट",
+      "ndoc": 2686,
+      "nentry": 7687
+    },
+    {
+      "word": "भोगों",
+      "ndoc": 2679,
+      "nentry": 6561
+    },
+    {
+      "word": "रहना",
+      "ndoc": 2676,
+      "nentry": 6551
+    },
+    {
+      "word": "सुन",
+      "ndoc": 2642,
+      "nentry": 6577
+    },
+    {
+      "word": "बढ़िया",
+      "ndoc": 2640,
+      "nentry": 6814
+    },
+    {
+      "word": "प्रति",
+      "ndoc": 2639,
+      "nentry": 6795
+    },
+    {
+      "word": "बने",
+      "ndoc": 2635,
+      "nentry": 7184
+    },
+    {
+      "word": "पूर्वक",
+      "ndoc": 2605,
+      "nentry": 6760
+    },
+    {
+      "word": "आती",
+      "ndoc": 2595,
+      "nentry": 6448
+    },
+    {
+      "word": "साधन",
+      "ndoc": 2593,
+      "nentry": 7147
+    },
+    {
+      "word": "दंड",
+      "ndoc": 2591,
+      "nentry": 7843
+    },
+    {
+      "word": "जानते",
+      "ndoc": 2570,
+      "nentry": 6614
+    },
+    {
+      "word": "जय",
+      "ndoc": 2560,
+      "nentry": 10385
+    },
+    {
+      "word": "गंदी",
+      "ndoc": 2557,
+      "nentry": 7534
+    },
+    {
+      "word": "स्वीकार",
+      "ndoc": 2539,
+      "nentry": 6348
+    },
+    {
+      "word": "प्राण",
+      "ndoc": 2533,
+      "nentry": 6946
+    },
+    {
+      "word": "सुना",
+      "ndoc": 2524,
+      "nentry": 6174
+    },
+    {
+      "word": "आज्ञा",
+      "ndoc": 2523,
+      "nentry": 7485
+    },
+    {
+      "word": "राधे-राधे",
+      "ndoc": 2521,
+      "nentry": 7213
+    },
+    {
+      "word": "दूसरा",
+      "ndoc": 2519,
+      "nentry": 5962
+    },
+    {
+      "word": "करनी",
+      "ndoc": 2512,
+      "nentry": 6010
+    },
+    {
+      "word": "पूरे",
+      "ndoc": 2510,
+      "nentry": 6102
+    },
+    {
+      "word": "शरण",
+      "ndoc": 2506,
+      "nentry": 7003
+    },
+    {
+      "word": "विश्वास",
+      "ndoc": 2491,
+      "nentry": 7687
+    },
+    {
+      "word": "दोष",
+      "ndoc": 2485,
+      "nentry": 7743
+    },
+    {
+      "word": "आश्रय",
+      "ndoc": 2482,
+      "nentry": 7026
+    },
+    {
+      "word": "साधु",
+      "ndoc": 2479,
+      "nentry": 7512
+    },
+    {
+      "word": "हा",
+      "ndoc": 2460,
+      "nentry": 6791
+    },
+    {
+      "word": "जगत",
+      "ndoc": 2459,
+      "nentry": 6229
+    },
+    {
+      "word": "रख",
+      "ndoc": 2457,
+      "nentry": 6090
+    },
+    {
+      "word": "सो",
+      "ndoc": 2443,
+      "nentry": 6283
+    },
+    {
+      "word": "शब्द",
+      "ndoc": 2439,
+      "nentry": 6265
+    },
+    {
+      "word": "नाश",
+      "ndoc": 2428,
+      "nentry": 6305
+    },
+    {
+      "word": "पूरी",
+      "ndoc": 2398,
+      "nentry": 6116
+    },
+    {
+      "word": "मृत्यु",
+      "ndoc": 2397,
+      "nentry": 7359
+    },
+    {
+      "word": "बता",
+      "ndoc": 2396,
+      "nentry": 5839
+    },
+    {
+      "word": "पड़ता",
+      "ndoc": 2395,
+      "nentry": 6076
+    },
+    {
+      "word": "अभ्यास",
+      "ndoc": 2392,
+      "nentry": 8025
+    },
+    {
+      "word": "कीजिए",
+      "ndoc": 2385,
+      "nentry": 6655
+    },
+    {
+      "word": "गंदे",
+      "ndoc": 2383,
+      "nentry": 6244
+    },
+    {
+      "word": "स्वभाव",
+      "ndoc": 2367,
+      "nentry": 7101
+    },
+    {
+      "word": "देखते",
+      "ndoc": 2366,
+      "nentry": 5964
+    },
+    {
+      "word": "मैंने",
+      "ndoc": 2358,
+      "nentry": 6267
+    },
+    {
+      "word": "शांत",
+      "ndoc": 2358,
+      "nentry": 6205
+    },
+    {
+      "word": "आने",
+      "ndoc": 2344,
+      "nentry": 5598
+    },
+    {
+      "word": "तीन",
+      "ndoc": 2336,
+      "nentry": 6102
+    },
+    {
+      "word": "मिनट",
+      "ndoc": 2334,
+      "nentry": 7764
+    },
+    {
+      "word": "तत्व",
+      "ndoc": 2330,
+      "nentry": 7183
+    },
+    {
+      "word": "चिंता",
+      "ndoc": 2314,
+      "nentry": 6098
+    },
+    {
+      "word": "गलती",
+      "ndoc": 2297,
+      "nentry": 7253
+    },
+    {
+      "word": "अपराध",
+      "ndoc": 2294,
+      "nentry": 7270
+    },
+    {
+      "word": "निकल",
+      "ndoc": 2290,
+      "nentry": 5880
+    },
+    {
+      "word": "पूजा",
+      "ndoc": 2290,
+      "nentry": 7459
+    },
+    {
+      "word": "छूट",
+      "ndoc": 2284,
+      "nentry": 6066
+    },
+    {
+      "word": "जल",
+      "ndoc": 2283,
+      "nentry": 6101
+    },
+    {
+      "word": "सबके",
+      "ndoc": 2281,
+      "nentry": 5480
+    },
+    {
+      "word": "बैठ",
+      "ndoc": 2276,
+      "nentry": 5740
+    },
+    {
+      "word": "स्मरण",
+      "ndoc": 2272,
+      "nentry": 6596
+    },
+    {
+      "word": "प्रकार",
+      "ndoc": 2265,
+      "nentry": 5380
+    },
+    {
+      "word": "क्रोध",
+      "ndoc": 2259,
+      "nentry": 6790
+    },
+    {
+      "word": "पूर्ण",
+      "ndoc": 2259,
+      "nentry": 6165
+    },
+    {
+      "word": "वाली",
+      "ndoc": 2257,
+      "nentry": 5285
+    },
+    {
+      "word": "प्रयास",
+      "ndoc": 2255,
+      "nentry": 6304
+    },
+    {
+      "word": "पुण्य",
+      "ndoc": 2251,
+      "nentry": 7253
+    },
+    {
+      "word": "पूर्व",
+      "ndoc": 2250,
+      "nentry": 6131
+    },
+    {
+      "word": "दूसरों",
+      "ndoc": 2239,
+      "nentry": 6034
+    },
+    {
+      "word": "प्रारब्ध",
+      "ndoc": 2221,
+      "nentry": 8547
+    },
+    {
+      "word": "आते",
+      "ndoc": 2215,
+      "nentry": 5615
+    },
+    {
+      "word": "इच्छा",
+      "ndoc": 2214,
+      "nentry": 7723
+    },
+    {
+      "word": "होंगे",
+      "ndoc": 2209,
+      "nentry": 5579
+    },
+    {
+      "word": "वस्तु",
+      "ndoc": 2205,
+      "nentry": 5578
+    },
+    {
+      "word": "आदि",
+      "ndoc": 2202,
+      "nentry": 5358
+    },
+    {
+      "word": "हे",
+      "ndoc": 2192,
+      "nentry": 5778
+    },
+    {
+      "word": "कल्याण",
+      "ndoc": 2186,
+      "nentry": 6296
+    },
+    {
+      "word": "अवस्था",
+      "ndoc": 2181,
+      "nentry": 6050
+    },
+    {
+      "word": "आत्मा",
+      "ndoc": 2181,
+      "nentry": 6925
+    },
+    {
+      "word": "खेल",
+      "ndoc": 2174,
+      "nentry": 5894
+    },
+    {
+      "word": "पैदा",
+      "ndoc": 2171,
+      "nentry": 5438
+    },
+    {
+      "word": "सोच",
+      "ndoc": 2166,
+      "nentry": 6350
+    },
+    {
+      "word": "आई",
+      "ndoc": 2161,
+      "nentry": 5050
+    },
+    {
+      "word": "भर",
+      "ndoc": 2156,
+      "nentry": 5311
+    },
+    {
+      "word": "भोगना",
+      "ndoc": 2154,
+      "nentry": 6087
+    },
+    {
+      "word": "देव",
+      "ndoc": 2149,
+      "nentry": 5329
+    },
+    {
+      "word": "बार-बार",
+      "ndoc": 2141,
+      "nentry": 5516
+    },
+    {
+      "word": "मोह",
+      "ndoc": 2141,
+      "nentry": 6223
+    },
+    {
+      "word": "धीरे",
+      "ndoc": 2133,
+      "nentry": 10667
+    },
+    {
+      "word": "सामर्थ्य",
+      "ndoc": 2133,
+      "nentry": 5692
+    },
+    {
+      "word": "पक्का",
+      "ndoc": 2123,
+      "nentry": 5503
+    },
+    {
+      "word": "किस",
+      "ndoc": 2122,
+      "nentry": 5183
+    },
+    {
+      "word": "युक्त",
+      "ndoc": 2119,
+      "nentry": 5467
+    },
+    {
+      "word": "शुद्ध",
+      "ndoc": 2115,
+      "nentry": 5916
+    },
+    {
+      "word": "लिखा",
+      "ndoc": 2111,
+      "nentry": 5326
+    },
+    {
+      "word": "व्यक्ति",
+      "ndoc": 2110,
+      "nentry": 5544
+    },
+    {
+      "word": "पाए",
+      "ndoc": 2088,
+      "nentry": 5040
+    },
+    {
+      "word": "बड़े-बड़े",
+      "ndoc": 2086,
+      "nentry": 5127
+    },
+    {
+      "word": "खत्म",
+      "ndoc": 2082,
+      "nentry": 5183
+    },
+    {
+      "word": "क",
+      "ndoc": 2081,
+      "nentry": 4311
+    },
+    {
+      "word": "वचन",
+      "ndoc": 2080,
+      "nentry": 5270
+    },
+    {
+      "word": "गृहस्थ",
+      "ndoc": 2075,
+      "nentry": 6450
+    },
+    {
+      "word": "स्वामी",
+      "ndoc": 2064,
+      "nentry": 5640
+    },
+    {
+      "word": "कल",
+      "ndoc": 2050,
+      "nentry": 5340
+    },
+    {
+      "word": "माना",
+      "ndoc": 2042,
+      "nentry": 5070
+    },
+    {
+      "word": "रहती",
+      "ndoc": 2036,
+      "nentry": 4950
+    },
+    {
+      "word": "करती",
+      "ndoc": 2026,
+      "nentry": 4826
+    },
+    {
+      "word": "चाहता",
+      "ndoc": 2018,
+      "nentry": 5330
+    },
+    {
+      "word": "प्रिया",
+      "ndoc": 2018,
+      "nentry": 5369
+    },
+    {
+      "word": "रखना",
+      "ndoc": 2018,
+      "nentry": 4708
+    },
+    {
+      "word": "मार",
+      "ndoc": 2016,
+      "nentry": 5147
+    },
+    {
+      "word": "चलते",
+      "ndoc": 2010,
+      "nentry": 4833
+    },
+    {
+      "word": "भूल",
+      "ndoc": 2009,
+      "nentry": 5186
+    },
+    {
+      "word": "दूर",
+      "ndoc": 2002,
+      "nentry": 5212
+    },
+    {
+      "word": "सुंदर",
+      "ndoc": 2000,
+      "nentry": 5995
+    },
+    {
+      "word": "ठाकुर",
+      "ndoc": 1983,
+      "nentry": 6415
+    },
+    {
+      "word": "उत्तर",
+      "ndoc": 1974,
+      "nentry": 5481
+    },
+    {
+      "word": "पकड़",
+      "ndoc": 1974,
+      "nentry": 5548
+    },
+    {
+      "word": "भय",
+      "ndoc": 1962,
+      "nentry": 6188
+    },
+    {
+      "word": "अंतर",
+      "ndoc": 1960,
+      "nentry": 4789
+    },
+    {
+      "word": "इसे",
+      "ndoc": 1951,
+      "nentry": 4635
+    },
+    {
+      "word": "उन",
+      "ndoc": 1950,
+      "nentry": 4353
+    },
+    {
+      "word": "महाराजजी",
+      "ndoc": 1950,
+      "nentry": 3824
+    },
+    {
+      "word": "जितने",
+      "ndoc": 1944,
+      "nentry": 4636
+    },
+    {
+      "word": "साधक",
+      "ndoc": 1939,
+      "nentry": 4816
+    },
+    {
+      "word": "चलता",
+      "ndoc": 1935,
+      "nentry": 4706
+    },
+    {
+      "word": "सी",
+      "ndoc": 1925,
+      "nentry": 4453
+    },
+    {
+      "word": "पड़े",
+      "ndoc": 1913,
+      "nentry": 4702
+    },
+    {
+      "word": "कितने",
+      "ndoc": 1911,
+      "nentry": 4995
+    },
+    {
+      "word": "साल",
+      "ndoc": 1911,
+      "nentry": 5808
+    },
+    {
+      "word": "समझो",
+      "ndoc": 1897,
+      "nentry": 4383
+    },
+    {
+      "word": "चलना",
+      "ndoc": 1892,
+      "nentry": 4546
+    },
+    {
+      "word": "उनसे",
+      "ndoc": 1887,
+      "nentry": 4366
+    },
+    {
+      "word": "बच्चों",
+      "ndoc": 1887,
+      "nentry": 5312
+    },
+    {
+      "word": "जागृत",
+      "ndoc": 1885,
+      "nentry": 5084
+    },
+    {
+      "word": "संगीत",
+      "ndoc": 1880,
+      "nentry": 7677
+    },
+    {
+      "word": "स्त्री",
+      "ndoc": 1877,
+      "nentry": 4853
+    },
+    {
+      "word": "चलने",
+      "ndoc": 1873,
+      "nentry": 4403
+    },
+    {
+      "word": "प्रसन्न",
+      "ndoc": 1868,
+      "nentry": 5463
+    },
+    {
+      "word": "प्रीतम",
+      "ndoc": 1859,
+      "nentry": 5121
+    },
+    {
+      "word": "लोक",
+      "ndoc": 1853,
+      "nentry": 5492
+    },
+    {
+      "word": "जरूर",
+      "ndoc": 1851,
+      "nentry": 4585
+    },
+    {
+      "word": "ए",
+      "ndoc": 1849,
+      "nentry": 3899
+    },
+    {
+      "word": "महापुरुषों",
+      "ndoc": 1849,
+      "nentry": 4380
+    },
+    {
+      "word": "पीछे",
+      "ndoc": 1847,
+      "nentry": 4984
+    },
+    {
+      "word": "एकदम",
+      "ndoc": 1844,
+      "nentry": 4500
+    },
+    {
+      "word": "कब",
+      "ndoc": 1842,
+      "nentry": 4730
+    },
+    {
+      "word": "वल्लभ",
+      "ndoc": 1841,
+      "nentry": 4688
+    },
+    {
+      "word": "ते",
+      "ndoc": 1826,
+      "nentry": 4496
+    },
+    {
+      "word": "विजय",
+      "ndoc": 1807,
+      "nentry": 5127
+    },
+    {
+      "word": "मोक्ष",
+      "ndoc": 1801,
+      "nentry": 5268
+    },
+    {
+      "word": "उन्हीं",
+      "ndoc": 1796,
+      "nentry": 4829
+    },
+    {
+      "word": "लाल",
+      "ndoc": 1796,
+      "nentry": 4884
+    },
+    {
+      "word": "क्रिया",
+      "ndoc": 1793,
+      "nentry": 5450
+    },
+    {
+      "word": "देह",
+      "ndoc": 1791,
+      "nentry": 5354
+    },
+    {
+      "word": "चित्त",
+      "ndoc": 1785,
+      "nentry": 4653
+    },
+    {
+      "word": "बीच",
+      "ndoc": 1783,
+      "nentry": 4703
+    },
+    {
+      "word": "इनको",
+      "ndoc": 1781,
+      "nentry": 4351
+    },
+    {
+      "word": "संबंध",
+      "ndoc": 1777,
+      "nentry": 5279
+    },
+    {
+      "word": "पानी",
+      "ndoc": 1767,
+      "nentry": 4728
+    },
+    {
+      "word": "शांति",
+      "ndoc": 1765,
+      "nentry": 5418
+    },
+    {
+      "word": "घंटे",
+      "ndoc": 1760,
+      "nentry": 7027
+    },
+    {
+      "word": "लेंगे",
+      "ndoc": 1757,
+      "nentry": 4261
+    },
+    {
+      "word": "धारण",
+      "ndoc": 1751,
+      "nentry": 4434
+    },
+    {
+      "word": "माने",
+      "ndoc": 1746,
+      "nentry": 4610
+    },
+    {
+      "word": "वृत्ति",
+      "ndoc": 1746,
+      "nentry": 4877
+    },
+    {
+      "word": "सारे",
+      "ndoc": 1743,
+      "nentry": 4074
+    },
+    {
+      "word": "लीजिए",
+      "ndoc": 1740,
+      "nentry": 4244
+    },
+    {
+      "word": "व्यवस्था",
+      "ndoc": 1740,
+      "nentry": 4657
+    },
+    {
+      "word": "मात्र",
+      "ndoc": 1739,
+      "nentry": 4128
+    },
+    {
+      "word": "दिमाग",
+      "ndoc": 1729,
+      "nentry": 4867
+    },
+    {
+      "word": "निंदा",
+      "ndoc": 1715,
+      "nentry": 5340
+    },
+    {
+      "word": "पैसा",
+      "ndoc": 1710,
+      "nentry": 4355
+    },
+    {
+      "word": "राग",
+      "ndoc": 1707,
+      "nentry": 5041
+    },
+    {
+      "word": "ज",
+      "ndoc": 1706,
+      "nentry": 4111
+    },
+    {
+      "word": "खुद",
+      "ndoc": 1702,
+      "nentry": 4115
+    },
+    {
+      "word": "जाकर",
+      "ndoc": 1696,
+      "nentry": 3964
+    },
+    {
+      "word": "पहुंच",
+      "ndoc": 1694,
+      "nentry": 4233
+    },
+    {
+      "word": "प्रिय",
+      "ndoc": 1691,
+      "nentry": 5000
+    },
+    {
+      "word": "दास",
+      "ndoc": 1687,
+      "nentry": 4512
+    },
+    {
+      "word": "हूँ",
+      "ndoc": 1686,
+      "nentry": 2799
+    },
+    {
+      "word": "चीज",
+      "ndoc": 1685,
+      "nentry": 4251
+    }
+  ]
+}

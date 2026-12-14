@@ -68,6 +68,7 @@ async function classifyAndResolveFollowUp({
   const hasPreviousSources = Array.isArray(previousSources) && previousSources.length > 0;
   const prompt = `You are a chat-routing classifier for a spiritual Q&A assistant.
 Given the recent conversation and the latest user message, classify the intent and output ONLY valid JSON.
+Understand everyday Hindi, Hinglish, English, slang and abbreviations. For search queries, express the real concern in natural Hindi rather than translating slang word-for-word. Preserve negations, conditions and relationships. Do not diagnose, add a problem or insert advice.
 
 INTENTS:
 - "SAME_CONTEXT": The user wants to simplify, rephrase, summarize, translate, elaborate, or ask for an example of the PREVIOUS Assistant answer (e.g., "asan sabdo m smjhao isi ko", "short me batao", "isko english me bolo", "iska example do", "samajh nahi aaya fir se samjhao").${hasPreviousSources ? "" : " (Only choose this if previous context exists.)"}

@@ -1,9 +1,9 @@
 // Bound preprocessing latency and share concurrent identical translations.
-function createQueryTranslator(translate, { timeoutMs = 3000, ttlMs = 600000, maxEntries = 300 } = {}) {
+function createQueryTranslator(translate, { timeoutMs = 3000, ttlMs = 600000, maxEntries = 300, preserveDevanagari = true } = {}) {
   const cache = new Map();
   const pending = new Map();
   return async function toHindi(question) {
-    if (/[ऀ-ॿ]/.test(question)) return question;
+    if (preserveDevanagari && /[ऀ-ॿ]/.test(question) && !/[a-z]/i.test(question)) return question;
     const key = question.trim().replace(/\s+/g, ' ');
     const hit = cache.get(key);
     if (hit && hit.expiresAt > Date.now()) return hit.value;

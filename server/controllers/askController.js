@@ -9,6 +9,7 @@ const {
 } = require("../services/retrievalService");
 const neonService = require("../services/neonRetrievalService");
 const { selectCitedSources } = require("../services/sourceAttribution");
+const { planConversationSearch, smallTalkReply, corpusStats } = require('../services/conversationUnderstanding');
 const {
   classifyAndResolveFollowUp,
   normalizePreviousSources,
@@ -239,12 +240,19 @@ const runShortLLM = async (prompt, signal, maxTokens = 80) => {
 };
 
 const toHindiSearchQuery = createQueryTranslator(async (question, signal) => {
-  const prompt = "Translate this Hindi/Hinglish/English question to Hindi Devanagari. Preserve its meaning. Return ONLY the translated question:\n" + question;
+  const plan = planConversationSearch(question);
+  const prompt = `Rewrite this everyday chat message as a concise Hindi Devanagari search question for a transcript archive.
+Understand Hinglish, casual English, Hindi slang, abbreviations and typos. Translate the concern, not each word literally.
+Preserve the actual meaning, negations, relationships, conditions and specific question. Remove greetings and filler only.
+Do not answer, diagnose, prescribe, invent a problem, or add spiritual advice to the question.
+${plan.vocabulary.length ? `Equivalent words present in the archive (use only if relevant): ${plan.vocabulary.join(', ')}.` : ''}
+Return ONLY the Hindi search question, without explanation.
+User message: ${question}`;
   const text = await runShortLLM(prompt, signal, 80);
   return /[ऀ-ॿ]/.test(text) ? text : question;
-});
+}, { preserveDevanagari: false });
 
-const getLanguageInstruction = (language) => {  const instructions = {
+const getLanguageInstruction = (language, question = '') => {  const instructions = {
     hindi: "जवाब हिंदी में दें।",
     english: "Answer in English.",
     tamil: "பதிலை தமிழில் கொடுங்கள்.",
@@ -253,16 +261,22 @@ const getLanguageInstruction = (language) => {  const instructions = {
     gujarati: "જવાબ ગુજરાતીમાં આપો.",
     kannada: "ಉತ್ತರವನ್ನು ಕನ್ನಡದಲ್ಲಿ ನೀಡಿ.",
   };
+  if (language === 'auto') {
+    if (/[ऀ-ॿ]/.test(question)) return 'जवाब आसान, रोज़मर्रा की हिंदी में दें। User ने English मिलाई हो तो स्वाभाविक mixed भाषा ठीक है।';
+    if (/\b(?:mujhe|mera|meri|mere|hai|hu|hota|hoti|nahi|nhi|kaise|kese|karu|karun|karta|gya|yaar|padhai|bhajan|bhakti|kya)\b/i.test(question)) {
+      return 'Reply in natural Hinglish using Roman letters, like the user. Use simple everyday words. Keep citation tags unchanged. Do not switch the whole answer to Devanagari.';
+    }
+    return 'Reply in simple conversational English. Explain any Hindi spiritual term in everyday English.';
+  }
   return instructions[language] || "जवाब उसी भाषा में दें जिसमें सवाल पूछा गया है।";
 };
 
 const getToneInstruction = (tone) => {
   const tones = {
     premand:
-      "शैली: बिल्कुल सीधा उत्तर — किसी भी संबोधन ('प्रिय मित्र', 'बेटा', 'बहना'), प्रस्तावना " +
-      "('आपकी स्थिति को समझते हुए...', 'मैं आपको साझा करना चाहता हूँ...') या निष्कर्ष-बकवास के बिना। " +
-      "पहला शब्द ही प्रश्न का उत्तर हो। तथ्य तीसरे पुरुष में स्रोत से जोड़ें — " +
-      "'प्रेमानंद जी महाराज ने अपने प्रवचन में कहा कि...', 'उनके वीडियो के अनुसार...'। भाषा सरल, सहज, सीधी।",
+      "शैली: एक मददगार assistant की तरह सरल, सहज बातचीत। रोज़मर्रा के शब्द और छोटे वाक्य। " +
+      "भारी शास्त्रीय शब्द आएँ तो उन्हें आसान भाषा में समझाएँ। उपदेशात्मक या डाँटने वाला लहजा नहीं। " +
+      "महाराज जी की सीख को उनके प्रवचन से जोड़ें; स्वयं गुरु या संत बनकर न बोलें।",
     brief:
       "शैली: एक-दो वाक्य, बिना संबोधन के सीधे उत्तर — 'महाराज जी के अनुसार...' जैसे स्रोत-संदर्भ के साथ।",
     detailed:
@@ -290,16 +304,16 @@ const formatSources = (matches) =>
 
 const noAnswerText = (language) => {
   const messages = {
-    hindi: "इस प्रश्न से संबंधित उपदेश अभी डेटाबेस में उपलब्ध नहीं है। कृपया अपना प्रश्न थोड़ा अलग तरीके से पूछें।",
-    default: "माफ़ कीजिए, इस प्रश्न का उत्तर मिलने में कठिनाई हो रही है। कृपया प्रश्न को सरल शब्दों में पूछें।"
+    hindi: "अभी ऐसा प्रवचन नहीं मिला जिससे आपकी बात का सही जवाब दे सकूँ। थोड़ा और बताएँ—किस स्थिति में ऐसा हो रहा है?",
+    default: "I couldn't find a teaching that answers this clearly yet. Could you tell me a little more about what's happening?"
   };
   return messages[language] || messages.default;
 };
 
 const noSupportedAnswerText = (language, question) =>
   language === "hindi" || (language === "auto" && /[ऀ-ॿ]/.test(question))
-    ? "मिले हुए प्रवचन अंश इस प्रश्न का पुष्ट उत्तर नहीं देते। कृपया प्रश्न अधिक स्पष्ट करके पूछें।"
-    : "The retrieved pravachan passages do not establish an answer to this question. Please ask more specifically.";
+    ? "जो प्रवचन मिले हैं, उनसे इस बात का पक्का जवाब नहीं बन रहा। आप थोड़ा और बताएँ—किस स्थिति में ऐसा हो रहा है?"
+    : "The passages I found don't answer this clearly. Could you tell me a little more about the situation?";
 
 // NOTE: transcript is excluded from projection — chunks[] already contain
 // the searchable text. Loading full transcripts (10-55KB each × 1000+ videos)
@@ -397,6 +411,15 @@ const askFromIndexedTranscripts = async (req, res) => {
       return res.status(400).json({ error: "Question is required" });
     }
 
+    const conversation = smallTalkReply(question, language);
+    if (conversation) {
+      return res.json({ success: true, intent: conversation.intent,
+        retrievalMode: 'conversation', totalVideos: corpusStats.videos,
+        candidateVideos: 0, providers: [], answer: conversation.answer,
+        sources: [], sourceCount: 0,
+        timing: { translationMs: 0, retrievalMs: 0, aiMs: 0, totalMs: Date.now() - requestStart } });
+    }
+
     // Chat-aware routing when conversation history is provided
     const followUp =
       Array.isArray(history) && history.length > 0
@@ -420,6 +443,7 @@ const askFromIndexedTranscripts = async (req, res) => {
         ? followUp.standaloneHindiQuery
         : await toHindiSearchQuery(question);
     const translationMs = Date.now() - requestStart;
+    const searchPlan = planConversationSearch(`${question} ${reuseContext ? '' : searchQuery}`);
 
     // Search provider control — defaults to "mongodb" unless explicitly set to "neon" or "hybrid"
     const searchProvider = (process.env.TRANSCRIPT_SEARCH_PROVIDER || "mongodb").toLowerCase();
@@ -434,7 +458,7 @@ const askFromIndexedTranscripts = async (req, res) => {
       candidateCount = matches.length;
     } else if (searchProvider === "neon" || searchProvider === "hybrid") {
       try {
-        matches = await neonService.searchNeonChunks(searchQuery, 5);
+        matches = await neonService.searchNeonChunks(searchQuery, 5, searchPlan);
         if (matches && matches.length > 0) {
           activeRetrievalMode = "neon";
           candidateCount = matches.length;
@@ -478,7 +502,7 @@ const askFromIndexedTranscripts = async (req, res) => {
       activeRetrievalMode = "mongodb";
     }
 
-    const totalVideos = 1048;
+    const totalVideos = corpusStats.videos;
 
     const retrievalMs = Date.now() - retrievalStart;
 
@@ -499,7 +523,10 @@ const askFromIndexedTranscripts = async (req, res) => {
 
     // ── Build source-grounded prompt ─────────────────────────────────────────
     // Retrieval supplies candidates; the response includes only passages the answer cites.
-    const prompt = `You are a source-grounded spiritual Q&A assistant presenting teachings from Premaanand Ji Maharaj's video transcripts.
+    const prompt = `You are Bhakti Marg's friendly AI assistant, helping everyday people understand teachings from Premaanand Ji Maharaj's video transcripts.
+You are an intermediary, not Maharaj Ji, a saint or a spiritual authority. Speak as a helpful assistant.
+Understand the user's casual language and respond naturally, simply and respectfully. Avoid stiff or Sanskrit-heavy language.
+For Hinglish input, natural Hinglish is welcome unless the selected response language below specifies otherwise.
 
 Answer ONLY from the provided retrieved transcript context.
 The retrieved transcript is the only source of truth.
@@ -511,20 +538,21 @@ RULES:
 - If the passages do not support a specific answer, say that the available transcripts do not establish it. Do not fill gaps with plausible spiritual advice.
 - What is forbidden: fabricating quotes, fake timestamps, or claiming "महाराज जी ने [Source N] में कहा" for content not actually present in that source.
 - NEVER speak AS Maharaj Ji — you are a third-person assistant. Attribute points to the sources, e.g. "महाराज जी ने इस प्रवचन में बताया है कि...", "उनके वीडियो के अनुसार..."
-- Do NOT address the user at all — no salutation, no preamble ("प्रिय मित्र", "आपकी स्थिति को समझते हुए", "मैं आपको साझा करना चाहता हूँ"), no "बेटा"/"बहना". The very first word of your answer must be part of the answer itself.
+- You may briefly acknowledge the concern in ordinary words. Do not patronize, scold, address the user as a disciple, or add a long preamble. Never diagnose a condition or assume the user's situation from slang alone.
 - If sources are partial, state only what they actually show. If none answers the question, give one honest line without citations.
 - Only use quotation marks for actual transcript text shown below
+- If transcript wording is garbled or unclear, do not invent a correction or present an unintelligible phrase as a teaching. Use only the clear supported portions and state uncertainty when necessary.
 - Cite each factual claim beside the passage that supports it, using [Source 1], [Source 2], ... exactly as numbered below. Never cite a passage merely because it was retrieved. Do not invent a citation like "(वीडियो #...)".
 - If the retrieved sources are completely unrelated to the question, honestly say so in one line and stop
 
 RESPONSE FORMAT (exactly two parts):
-1. SHORT ANSWER: the essence in 1-3 simple, direct sentences with inline [Source N] citations, no salutation, no preamble.
+1. Give the essence in 1-3 simple, conversational sentences with inline [Source N] citations. Do not print the heading SHORT ANSWER.
 2. Then a line containing exactly:
 <<<more>>>
-3. DETAILED ANSWER: the fuller explanation, fully grounded in the same retrieved sources. Explain what महाराज जी taught on this, with inline [Source N] citations. No salutation or closing remarks.
+3. Give a fuller explanation in easy everyday language, fully grounded in the same retrieved sources, with inline [Source N] citations. Do not print the heading DETAILED ANSWER.
 If the sources are completely unrelated, SKIP the format and just say so honestly in one line.
 
-${getLanguageInstruction(language)}
+${getLanguageInstruction(language, question)}
 ${getToneInstruction(tone)}
 
 USER QUESTION: ${question}${
@@ -560,6 +588,7 @@ ANSWER:`;
       totalVideos,
       candidateVideos: candidateCount,
       providers: [provider],
+      understanding: { concepts: searchPlan.concepts, version: searchPlan.version },
       answer,
       sources: cited.sources.map((match) => ({
         videoId: match.videoId,
