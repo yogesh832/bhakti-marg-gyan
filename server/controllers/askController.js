@@ -534,6 +534,8 @@ The retrieved transcript is the only source of truth.
 RULES:
 - Ground every claim in the retrieved sources below. Do NOT invent quotations or specific teachings, practices, or stories that are not in the sources.
 - Use only passages that actually support the answer. One strong passage is enough; do not cite every retrieved candidate.
+- The user's slang need not appear verbatim in the transcript. If a passage clearly addresses the underlying concern, explain that connection in everyday language. For example, a teaching about worldly attachment may be relevant to missing an ex, but never claim Maharaj Ji specifically discussed that person's breakup. Clearly distinguish the general teaching from your explanation of how it relates to the user's situation.
+- Read the surrounding meaning: not every mention of love or attachment concerns romantic relationships. Do not force unrelated teachings onto the user's concern.
 - A passage containing only a devotee's question does not establish महाराज जी's answer. Use the continuation only if it contains the relevant teaching.
 - If the passages do not support a specific answer, say that the available transcripts do not establish it. Do not fill gaps with plausible spiritual advice.
 - What is forbidden: fabricating quotes, fake timestamps, or claiming "महाराज जी ने [Source N] में कहा" for content not actually present in that source.
@@ -566,6 +568,7 @@ USER QUESTION: ${question}${
 RETRIEVED SOURCES:
 ${formatSources(matches)}
 
+FINAL RESPONSE LANGUAGE: ${getLanguageInstruction(language, question)}
 ANSWER:`;
 
     const aiStart = Date.now();

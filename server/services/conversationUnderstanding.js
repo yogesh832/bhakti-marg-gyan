@@ -37,8 +37,9 @@ function smallTalkReply(question, language = 'auto') {
   else if (/^(?:how are you|how r u|kaise ho|aap kaise ho|आप कैसे हैं|कैसे हो)$/u.test(text)) intent = 'wellbeing';
   else if (/^(?:help|help me|can you help me|what can you do|kya puchu|kya puch sakta hu|kuch puchna hai|एक सवाल है|क्या पूछूं|मदद चाहिए)$/u.test(text)) intent = 'help';
   if (!intent) return null;
+  const romanHindi = /\b(?:tum|aap|kaun|ho|kaise|kya|puchu|puchna|radhe|namaste|shukriya|dhanyawad|ram)\b/i.test(text);
   const mode = language === 'english' ? 'english'
-    : language === 'hindi' || /[ऀ-ॿ]/u.test(question) ? 'hindi' : 'hinglish';
+    : language === 'hindi' || /[ऀ-ॿ]/u.test(question) ? 'hindi' : romanHindi ? 'hinglish' : 'english';
   const replies = {
     hindi: {
       greeting: 'नमस्ते! आज क्या बात करना चाहेंगे? जैसे—टेंशन हो रही है, गुस्सा आता है, या किसी की याद परेशान करती है। अपने शब्दों में बताइए।',

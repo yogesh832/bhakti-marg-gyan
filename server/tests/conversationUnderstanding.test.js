@@ -11,6 +11,7 @@ test('greetings, thanks and identity are conversational without invented teachin
   }
   assert.equal(smallTalkReply('who are you', 'english').intent, 'identity');
   assert.match(smallTalkReply('who are you', 'english').answer, /AI assistant/);
+  assert.match(smallTalkReply('who are you', 'auto').answer, /^I'm/);
 });
 test('greeting plus a concern is never swallowed as small talk', () => {
   for (const question of ['hi bro tension ho rahi hai', 'hello how do I stop overthinking', 'thanks but mujhe gussa aata hai', 'shiva kya hai']) {
