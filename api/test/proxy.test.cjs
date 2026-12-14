@@ -52,12 +52,10 @@ test('backend errors stay errors; cookies and backend headers are not forwarded'
   assert.equal(response.headers['set-cookie'], undefined);
   assert.equal(response.headers['Cache-Control'], 'no-store');
 });
-test('TTS binary output is preserved', async () => {
-  const handler = createProxyHandler({ origin: 'http://4.186.168.62', fetchImpl: async () =>
-    new Response(new Uint8Array([0, 255, 64]), { headers: { 'content-type': 'audio/mpeg' } }) });
+test('paused speech route never calls the backend or a speech provider', async () => {
+  const handler = createProxyHandler({ origin: 'http://4.186.168.62', fetchImpl: () => assert.fail('Speech is paused') });
   const response = await handler(request('tts', 'POST'));
-  assert.equal(response.headers['Content-Type'], 'audio/mpeg');
-  assert.deepEqual([...response.body], [0, 255, 64]);
+  assert.equal(response.status, 404);
 });
 test('misconfiguration, transport failure and timeout return honest errors', async () => {
   assert.equal((await createProxyHandler()(request('healthz'))).status, 503);

@@ -4,7 +4,7 @@ function createProxyHandler({ origin, fetchImpl = fetch, timeoutMs = 40000 } = {
   return async function proxy(request, context) {
     const path = request.params.path || '';
     const readOnly = path === 'healthz' || /^ingest\/videos(?:\/[A-Za-z0-9_-]+)?$/.test(path);
-    const write = path === 'ask' || path === 'tts';
+    const write = path === 'ask';
     if (!readOnly && !write) return { status: 404, jsonBody: { error: 'API route not found.' } };
     if ((readOnly && !['GET', 'HEAD'].includes(request.method)) || (write && request.method !== 'POST')) {
       return { status: 405, headers: { Allow: readOnly ? 'GET, HEAD' : 'POST' }, jsonBody: { error: 'Method not allowed.' } };
