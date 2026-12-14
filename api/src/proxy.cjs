@@ -1,7 +1,7 @@
 // HTTPS browser -> SWA managed function -> fixed existing backend.
 // Preserve the VM's public route/method boundary; this is not an open proxy.
 function createProxyHandler({ origin, fetchImpl = fetch, timeoutMs = 40000 } = {}) {
-  return async function proxy(request) {
+  return async function proxy(request, context) {
     const path = request.params.path || '';
     const readOnly = path === 'healthz' || /^ingest\/videos(?:\/[A-Za-z0-9_-]+)?$/.test(path);
     const write = path === 'ask' || path === 'tts';
@@ -27,7 +27,11 @@ function createProxyHandler({ origin, fetchImpl = fetch, timeoutMs = 40000 } = {
         signal: AbortSignal.timeout(timeoutMs),
         redirect: 'manual',
       });
-      if (upstream.status >= 300 && upstream.status < 400) throw new Error('Unexpected backend redirect');
+      if (upstream.status >= 300 && upstream.status < 400) {
+        const redirectError = new Error('Unexpected backend redirect');
+        redirectError.code = 'UPSTREAM_REDIRECT';
+        throw redirectError;
+      }
       return {
         status: upstream.status,
         headers: {
@@ -38,9 +42,12 @@ function createProxyHandler({ origin, fetchImpl = fetch, timeoutMs = 40000 } = {
       };
     } catch (error) {
       const timeout = error.name === 'TimeoutError' || error.name === 'AbortError';
+      const code = error.cause?.code || error.code || 'UPSTREAM_UNAVAILABLE';
+      context?.error('Backend gateway request failed', { name: error.name, code });
       return { status: timeout ? 504 : 502, jsonBody: {
         success: false,
         error: timeout ? 'The answer took too long. Please retry.' : 'The API backend is temporarily unavailable. Please retry.',
+        ...(path === 'healthz' && /^[A-Z0-9_]+$/.test(code) ? { code } : {}),
       } };
     }
   };
