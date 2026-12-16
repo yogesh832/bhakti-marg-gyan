@@ -19,6 +19,13 @@ html[data-bhakti="night"] {
   --gold: #955616;
   --action: #345749;
   --on: #fffdf6;
+  --rail: #f6eddf;
+  --question: #f1e4d2;
+  --answer: #fffaf4;
+  --chip: #f6eddf;
+  --chip-border: #e6d8c4;
+  --composer-border: #cdb89c;
+  --intro-copy: #6d5745;
   --serif: Georgia, "Times New Roman", "Tiro Devanagari Hindi", serif;
   color: var(--ink);
   font: 18px/1.4 var(--serif);
@@ -36,6 +43,13 @@ html[data-bhakti="night"] .bh,
   --trim: #414537;
   --action: #acc5ac;
   --on: #13261b;
+  --rail: #141916;
+  --question: #2b3125;
+  --answer: #212722;
+  --chip: #252b21;
+  --chip-border: #494d35;
+  --composer-border: #c3a964;
+  --intro-copy: #d5c9b0;
 }
 .bh :is(h1, h2, h3) {
   font-family: var(--serif);
@@ -154,7 +168,13 @@ html[data-bhakti="night"] .bh .lotus {
   z-index: 30;
 }
 .ask-page {
+  --header-height: 81px;
   min-height: 100dvh;
+}
+.ask-page .bh-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 .ask-page main {
   display: grid;
@@ -169,7 +189,7 @@ html[data-bhakti="night"] .bh .lotus {
   isolation: isolate;
   background: var(--paper);
 }
-.ivory .intro:before {
+.ivory:not(.chat-layout) .intro:before {
   content: "";
   position: absolute;
   inset: 0 -3% 0 auto;
@@ -236,7 +256,7 @@ html[data-bhakti="night"] .bh .lotus {
   height: 44px;
   border-radius: 50% !important;
 }
-.ivory .dock button:first-of-type {
+.ivory:not(.chat-layout) .dock button:first-of-type {
   background: var(--action);
   color: var(--on);
 }
@@ -337,21 +357,25 @@ html[data-bhakti="night"] .bh .lotus {
 .thread > div {
   scroll-margin: 18px;
 }
-.night .thread > div {
-  scroll-margin-bottom: 112px;
-}
 @media (min-width: 901px) {
-  .ivory .dock {
+  .ivory:not(.chat-layout) .dock {
     position: sticky;
-    top: 0;
+    top: var(--header-height);
     background: var(--paper);
     z-index: 2;
   }
-  .ivory .thread > div {
-    scroll-margin-top: 105px;
+  .ivory:not(.chat-layout) .thread > div {
+    scroll-margin-top: calc(var(--header-height) + 95px);
+  }
+  .bh .explore {
+    position: sticky;
+    top: calc(var(--header-height) + 16px);
+    align-self: start;
+    max-height: calc(100dvh - var(--header-height) - 32px);
+    overflow: auto;
   }
 }
-.ivory .thread {
+.ivory:not(.chat-layout) .thread {
   border: 1px solid #eee2d1;
   background: #fffcf7a8;
   padding: 22px 24px;
@@ -414,7 +438,7 @@ html[data-bhakti="night"] .bh .lotus {
   text-underline-offset: 4px;
   margin-top: 6px;
 }
-.ivory .answer-copy {
+.ivory:not(.chat-layout) .answer-copy {
   border: 1px solid var(--trim);
   border-radius: 16px;
 }
@@ -525,8 +549,13 @@ html[data-bhakti="night"] .bh .lotus {
   gap: 12px;
   margin-bottom: 16px;
 }
-.sheet select {
-  margin-left: 14px;
+.sheet label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 10px;
 }
 .bh .new {
   padding: 14px 20px;
@@ -545,14 +574,16 @@ html[data-bhakti="night"] .bh .lotus {
   background: var(--panel);
 }
 
-.night {
+.chat-layout {
+  --header-height: 62px;
   display: grid;
   grid-template-columns: clamp(240px, 25vw, 310px) minmax(0, 1fr);
 }
-.night .rail {
+.chat-layout .rail {
   display: flex;
   flex-direction: column;
-  background: #141916;
+  background: var(--rail);
+  border-right: 1px solid var(--trim);
   padding: 24px 18px;
   font:
     17px/1.4 Inter,
@@ -604,43 +635,46 @@ html[data-bhakti="night"] .bh .lotus {
   aspect-ratio: 2;
   margin-top: 36px;
   background: center/contain no-repeat url(/pavilion.webp);
-  filter: invert(1) sepia(1);
-  mix-blend-mode: screen;
   opacity: 0.42;
 }
-.night .workspace {
+.night .rail .history small:after {
+  filter: invert(1) sepia(1);
+  mix-blend-mode: screen;
+}
+.chat-layout .workspace {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
-.night .bh-header {
+.chat-layout .bh-header {
   border: none;
 }
-.night .bh-header > div,
-.night main {
+.chat-layout .bh-header > div,
+.chat-layout main {
   max-width: 980px;
 }
-.night .bh-header > div {
-  height: 62px;
+.chat-layout .bh-header > div {
+  height: var(--header-height);
   border-bottom: 1px solid var(--trim);
 }
-.night .bh-header :is(.brand, nav) {
+.chat-layout .bh-header :is(.brand, nav) {
   display: none;
 }
-.night .night-caption {
+.chat-layout .night-caption {
   display: block;
   font-size: 20px;
 }
-.night main {
+.chat-layout main {
   display: flex;
   flex-direction: column;
   flex: 1;
 }
-.night .intro {
+.chat-layout .intro {
   background: none;
   text-align: center;
   padding: 55px 0 22px;
 }
-.night .ornament {
+.chat-layout .ornament {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
@@ -653,29 +687,29 @@ html[data-bhakti="night"] .bh .lotus {
   opacity: 0.6;
   mask-image: linear-gradient(black 65%, transparent);
 }
-.night .intro p {
-  color: #d5c9b0;
+.chat-layout .intro p {
+  color: var(--intro-copy);
   font-size: 23px;
   margin-top: 4px;
 }
-.night .suggestions {
+.chat-layout .suggestions {
   justify-content: center;
   padding: 0;
 }
-.night .suggestions button {
-  background: #252b21;
-  border-color: #494d35;
+.chat-layout .suggestions button {
+  background: var(--chip);
+  border-color: var(--chip-border);
   font:
     16px Inter,
     system-ui,
     sans-serif;
   padding: 12px 24px;
 }
-.night .conversation {
+.chat-layout .conversation {
   flex: 1;
   gap: 30px;
 }
-.night .dock {
+.chat-layout .dock {
   order: 3;
   margin-top: auto;
   position: sticky;
@@ -684,80 +718,84 @@ html[data-bhakti="night"] .bh .lotus {
   padding: 12px 0;
   z-index: 2;
 }
-.night form {
-  border: 1px solid #c3a964;
+.chat-layout .thread > div {
+  scroll-margin-top: calc(var(--header-height) + 18px);
+  scroll-margin-bottom: 112px;
+}
+.chat-layout form {
+  border: 1px solid var(--composer-border);
   border-radius: 16px;
 }
-.night form .solid {
+.chat-layout form .solid {
   border-radius: 9px !important;
   width: 50px;
 }
-.night textarea {
+.chat-layout textarea {
   font:
     18px/1.45 Inter,
     system-ui,
     sans-serif;
 }
-.night .question {
+.chat-layout .question {
   display: flex;
   flex-direction: row-reverse;
   justify-content: flex-start;
   align-items: center;
 }
-.night .question > svg {
+.chat-layout .question > svg {
   display: none;
 }
-.night .question p {
+.chat-layout .question p {
   font:
     17px/1.5 Inter,
     system-ui,
     sans-serif;
-  background: #2b3125;
+  background: var(--question);
 }
-.night .answer {
+.chat-layout .answer {
   grid-template-columns: minmax(0, 1fr);
   position: relative;
 }
-.night .answer > .lotus {
+.chat-layout .answer > .lotus {
   position: absolute;
   top: 5px;
   left: 18px;
 }
-.night .answer-copy {
+.chat-layout .answer-copy {
   padding-left: 75px;
-  background: #212722;
+  background: var(--answer);
   border: 1px solid var(--trim);
   border-radius: 16px;
 }
-.night .answer-copy strong {
+.chat-layout .answer-copy strong {
   font-size: 19px;
   font-weight: bold;
   padding: 0;
   color: var(--gold);
   background: none;
 }
-.night .sources {
+.chat-layout .sources {
   grid-column: 1;
 }
-.night .source {
+.chat-layout .source {
   padding: 15px 20px;
 }
-.night .clip {
+.chat-layout .clip {
   grid-template-columns: 30% minmax(0, 1fr);
 }
-.night .cover {
+.chat-layout .cover {
   background-image: url("/sunset.webp");
 }
-.night .cover svg {
+.chat-layout .cover svg {
   visibility: hidden;
 }
-.night .clip-actions .solid {
+.chat-layout .clip-actions .solid {
   background: none;
   color: var(--gold);
   text-decoration: underline;
   padding-left: 0;
 }
-.night .clip-actions button svg {
+.chat-layout .clip-actions button svg {
   width: 32px;
   height: 32px;
   border: 1px solid var(--gold);
@@ -798,6 +836,9 @@ html[data-bhakti="night"] .bh .lotus {
   }
 }
 @media (max-width: 900px) {
+  .ask-page {
+    --header-height: 65px;
+  }
   .bh .thread > div {
     scroll-margin-bottom: 112px;
   }
@@ -808,11 +849,11 @@ html[data-bhakti="night"] .bh .lotus {
   .bh .rail,
   .bh .explore,
   .bh-header nav,
-  .night .night-caption {
+  .chat-layout .night-caption {
     display: none;
   }
   .bh .menu-trigger,
-  .night .bh-header .brand {
+  .chat-layout .bh-header .brand {
     display: flex;
   }
   .bh-header > div {
@@ -866,13 +907,13 @@ html[data-bhakti="night"] .bh .lotus {
   .bh .suggestions {
     justify-content: flex-start;
   }
-  .night .suggestions {
+  .chat-layout .suggestions {
     justify-content: center;
   }
-  .night .conversation {
+  .chat-layout .conversation {
     min-height: calc(100dvh - 340px);
   }
-  .ivory .thread {
+  .ivory:not(.chat-layout) .thread {
     padding: 14px;
   }
 }
@@ -903,8 +944,8 @@ html[data-bhakti="night"] .bh .lotus {
     display: none;
   }
   .bh h1 span:first-child,
-  .night .intro p,
-  .night .suggestions button:nth-child(3) {
+  .chat-layout .intro p,
+  .chat-layout .suggestions button:nth-child(3) {
     display: none;
   }
   .bh h1 span + span {
@@ -921,23 +962,23 @@ html[data-bhakti="night"] .bh .lotus {
     width: 23px;
     height: 1px;
   }
-  .ivory h1 {
+  .ivory:not(.chat-layout) h1 {
     font-size: 5.95vw;
   }
-  .ivory .intro:before {
+  .ivory:not(.chat-layout) .intro:before {
     width: 47%;
     right: -4%;
     background-size: 110% 100%;
     background-position: 10% center;
   }
-  .night .intro {
+  .chat-layout .intro {
     padding: 72px 0 16px;
   }
-  .night .ornament {
+  .chat-layout .ornament {
     width: 90%;
     bottom: calc(100% - 70px);
   }
-  .night h1 {
+  .chat-layout h1 {
     font-size: clamp(30px, 9vw, 43px);
     letter-spacing: 0;
   }
@@ -948,11 +989,11 @@ html[data-bhakti="night"] .bh .lotus {
   .suggestions .lotus {
     width: 25px;
   }
-  .night .suggestions {
+  .chat-layout .suggestions {
     flex-direction: column;
     align-items: center;
   }
-  .night .suggestions button {
+  .chat-layout .suggestions button {
     width: 75%;
     justify-content: center;
     padding: 10px;
@@ -960,7 +1001,7 @@ html[data-bhakti="night"] .bh .lotus {
   .bh .conversation {
     gap: 22px;
   }
-  .ivory .thread {
+  .ivory:not(.chat-layout) .thread {
     background: none;
     box-shadow: none;
     padding: 0;
@@ -990,28 +1031,28 @@ html[data-bhakti="night"] .bh .lotus {
   .bh .read {
     font-size: 15px;
   }
-  .night .answer-copy {
+  .chat-layout .answer-copy {
     padding-left: 53px;
   }
-  .night .answer > .lotus {
+  .chat-layout .answer > .lotus {
     top: 0;
     left: 10px;
     width: 30px;
   }
-  .night .answer-copy strong {
+  .chat-layout .answer-copy strong {
     font-size: 17px;
   }
-  .night .question p {
+  .chat-layout .question p {
     font-size: 15px;
   }
   .sources {
     grid-column: 1/-1;
   }
-  .night .source,
+  .chat-layout .source,
   .source {
     padding: 9px;
   }
-  .night .clip,
+  .chat-layout .clip,
   .clip {
     grid-template-columns: 42% minmax(0, 1fr);
     gap: 13px;
@@ -1021,7 +1062,7 @@ html[data-bhakti="night"] .bh .lotus {
     min-height: 115px;
     background-position: 65% center;
   }
-  .night .cover {
+  .chat-layout .cover {
     background-position: 45% center;
   }
   .clip h3 {
@@ -1038,19 +1079,19 @@ html[data-bhakti="night"] .bh .lotus {
     font-size: 14px;
     padding: 5px 10px;
   }
-  .night .clip-actions button svg {
+  .chat-layout .clip-actions button svg {
     width: 22px;
     height: 22px;
     padding: 4px;
   }
-  .night .dock textarea {
+  .chat-layout .dock textarea {
     font:
       16px Inter,
       system-ui,
       sans-serif;
   }
   .dock form button,
-  .night form .solid {
+  .chat-layout form .solid {
     width: 36px;
     height: 36px;
   }

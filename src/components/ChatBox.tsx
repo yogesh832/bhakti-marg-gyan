@@ -485,6 +485,7 @@ const ChatBox = () => {
     </button>
   ));
   const empty = first === messages.length;
+  const chatLayout = night || !empty;
   const visible = empty
     ? [
         { role: "user", content: example.question },
@@ -497,8 +498,8 @@ const ChatBox = () => {
       ]
     : messages.slice(first);
   return (
-    <div className={"bh ask-page " + (night ? "night" : "ivory")}>
-      {night && (
+    <div className={`bh ask-page ${night ? "night" : "ivory"}${chatLayout ? " chat-layout" : ""}`}>
+      {chatLayout && (
         <aside className="rail">
           <Brand />
           {newQuestion}
@@ -524,16 +525,10 @@ const ChatBox = () => {
         </aside>
       )}
       <div className="workspace">
-        <Header {...theme} openMenu={() => setPanel("Menu")}>
-          <select aria-label="Answer language" value={language} onChange={(e) => setLanguage(e.target.value)}>
-            <option value="hindi" title="हिंदी (देवनागरी)">हिंदी</option>
-            <option value="hinglish" title="Hinglish (Roman Hindi)">Hinglish</option>
-            <option value="english">English</option>
-          </select>
-        </Header>
+        <Header {...theme} openMenu={() => setPanel("Menu")} />
         <main>
           <section className="intro">
-            {night ? (
+            {chatLayout ? (
               <>
                 <svg aria-hidden="true" viewBox="0 0 500 112" className="ornament">
                   <path d="M1 110Q90 53 166 89Q90 54 1 110 M250 111Q167 104 151 37Q221 35 245 103M222 82Q189 49 250 2Q311 49 278 82 M255 103Q279 35 349 37Q333 104 250 111M334 89Q410 53 499 110" />
@@ -568,7 +563,7 @@ const ChatBox = () => {
                   aria-label="Your question"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder={night ? "Ask your next question…" : "Ask in Hindi, English or Hinglish…"}
+                  placeholder={chatLayout ? "Ask your next question…" : "Ask in Hindi, English or Hinglish…"}
                   disabled={isLoading}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -596,7 +591,7 @@ const ChatBox = () => {
               </form>
             </div>
             <div className="suggestions">
-              {(night ? [1, 0, 3] : [0, 1, 2]).map((i) => {
+              {(chatLayout ? [1, 0, 3] : [0, 1, 2]).map((i) => {
                 const t = topics[i];
                 return (
                   <button disabled={isLoading} key={i} onClick={() => fill(t.question)}>
@@ -641,7 +636,7 @@ const ChatBox = () => {
               )}
             </div>
           </div>
-          {!night && (
+          {!chatLayout && (
             <aside className="explore">
               <h2>Explore teachings</h2>
               {categories}
@@ -681,6 +676,14 @@ const ChatBox = () => {
             (saved.length ? bookmarks : <p>Use the bookmark beside a question to save it here.</p>)}
           {panel === "Preferences" && (
             <>
+              <label>
+                Answer language
+                <select value={language} onChange={(e) => setLanguage(e.target.value)}>
+                  <option value="hindi">हिंदी</option>
+                  <option value="hinglish">Hinglish</option>
+                  <option value="english">English</option>
+                </select>
+              </label>
               <label>
                 Response tone
                 <select value={tone} onChange={(e) => setTone(e.target.value)}>

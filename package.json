@@ -1,5 +1,5 @@
 {
-  "name": "vite_react_shadcn_ts",
+  "name": "bhakti-marg-gyan",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -76,16 +76,24 @@
     "typescript": "^5.8.3",
     "vite": "^5.4.19"
   },
-  "description": "**URL**: https://lovable.dev/projects/06a7e094-1245-4089-bf5a-167ab307f6c1",
+  "description": "Source-grounded AI chat for Bhakti Marg teachings and transcripts",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/yogesh832/bhakti-marg-gyan.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "bhakti",
+    "spirituality",
+    "ai",
+    "rag",
+    "transcripts",
+    "react",
+    "vite"
+  ],
+  "author": "Yogesh Upadhyay",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/yogesh832/bhakti-marg-gyan/issues"
   },
-  "homepage": "https://github.com/yogesh832/bhakti-marg-gyan#readme"
+  "homepage": "https://bhakti-marg-gyan.vercel.app/"
 }
